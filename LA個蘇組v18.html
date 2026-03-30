@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>LA個蘇組 回報系統</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f3f1ed;--c:#fff;--nv:#2d6a8f;--gd:#e07b54;--gl:#fef3ee;--ok:#1a6b47;--er:#b02828;--wn:#946e18;--bd:#dbd7ce;--t:#1a1a2a;--tl:#9898b0;--tm:#5a5a70;}
+*{box-sizing:border-box;margin:0;padding:0;}html,body{min-height:100%;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);color:var(--t);font-family:'Noto Sans TC',sans-serif;font-size:14px;line-height:1.6;}
+.sf{font-family:'Noto Serif TC',serif;}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:0 1px 4px #00000009;}
+.cc{background:var(--c);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;cursor:pointer;box-shadow:0 1px 3px #0000000a;margin-bottom:9px;transition:border-color .15s;}
+.cc:active{opacity:.9;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-family:'Noto Sans TC',sans-serif;font-weight:600;cursor:pointer;white-space:nowrap;}
+.bp{background:var(--nv);color:#fff;}.bpv{background:#7c3aed;color:#fff;}
+.bo{background:transparent;color:var(--nv);border:1.5px solid #2d6a8f44;}
+.be{background:transparent;color:var(--er);border:1.5px solid #b0282833;}
+.bs{background:transparent;color:var(--ok);border:1.5px solid #1a6b4733;}
+.bg{background:var(--gl);color:var(--wn);border:1.5px solid #c8973a44;}
+.bsm{padding:5px 11px;font-size:12px;}
+.inp,.sel{background:var(--c);border:1.5px solid var(--bd);border-radius:8px;padding:9px 13px;color:var(--t);font-size:14px;font-family:'Noto Sans TC',sans-serif;width:100%;outline:none;-webkit-appearance:none;appearance:none;}
+.inp:focus,.sel:focus{border-color:#2d6a8f66;}
+.ta{background:var(--c);border:1.5px solid var(--bd);border-radius:8px;padding:9px 13px;color:var(--t);font-size:14px;font-family:'Noto Sans TC',sans-serif;width:100%;outline:none;resize:vertical;min-height:88px;}
+.ta:focus{border-color:#2d6a8f66;}
+.lbl{font-size:11px;color:var(--tl);margin-bottom:5px;font-weight:600;letter-spacing:.4px;display:block;}
+.bdg{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.dvd{height:1px;background:var(--bd);margin:10px 0;opacity:.5;}
+.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:#000b;z-index:500;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.modal-wrap{min-height:100%;display:flex;align-items:flex-end;justify-content:center;}
+@media(min-width:600px){.modal-wrap{align-items:center;padding:20px;}}
+.modal{background:var(--c);border-radius:16px 16px 0 0;padding:22px 20px 44px;width:100%;}
+@media(min-width:600px){.modal{border-radius:16px;max-width:520px;padding:26px;}}
+.tnav{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--bd);}
+.tnav::-webkit-scrollbar{display:none;}
+.tbtn{padding:10px 13px;font-size:12px;font-weight:600;cursor:pointer;border:none;border-bottom:2.5px solid transparent;background:none;color:var(--tl);white-space:nowrap;font-family:'Noto Sans TC',sans-serif;flex-shrink:0;margin-bottom:-1px;}
+.tbtn.on{color:var(--nv);border-color:var(--nv);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+@media(max-width:540px){.g4{grid-template-columns:repeat(2,1fr);}.g2{grid-template-columns:1fr;}.g3{grid-template-columns:1fr;}}
+.sb{background:var(--c);border:1.5px solid var(--bd);border-radius:8px;padding:8px 13px;font-size:13px;font-family:'Noto Sans TC',sans-serif;color:var(--t);outline:none;width:100%;}
+.chip{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;margin:1px;}
+.ar{background:#fff2f2;border:1px solid #ffb3b3;border-radius:10px;padding:10px 14px;font-size:13px;color:var(--er);margin-bottom:8px;}
+.ay{background:#fffbee;border:1px solid #fcd34d;border-radius:10px;padding:10px 14px;font-size:13px;color:var(--wn);margin-bottom:8px;}
+.ab{background:#eff6ff;border:1px solid #93c5fd;border-radius:10px;padding:10px 14px;font-size:13px;color:#1d4ed8;margin-bottom:8px;}
+.pbar{height:7px;background:#e5e1d8;border-radius:4px;overflow:hidden;}
+.pfill{height:100%;background:linear-gradient(90deg,var(--nv),var(--gd));border-radius:4px;}
+.irow{display:flex;flex-wrap:wrap;gap:12px;}
+.iitem{min-width:44%;flex:1;}
+@media(max-width:480px){.iitem{min-width:100%;}}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th{padding:7px 10px;text-align:left;color:var(--tl);font-weight:600;font-size:11px;border-bottom:2px solid var(--bd);}
+.tbl td{padding:9px 10px;border-bottom:1px solid #f0ece4;}
+.rpc{background:var(--c);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:8px;}
+@keyframes pu{0%,100%{opacity:1;}50%{opacity:.3;}}
+.pu{animation:pu 2s infinite;}
+.spin{width:32px;height:32px;border:3px solid var(--bd);border-top-color:var(--nv);border-radius:50%;animation:sp .8s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+#loading{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:9999;}
+</style>
+</head>
+<body>
+<div id="loading"><div class="spin"></div><div style="color:var(--tl);font-size:13px">載入中...</div></div>
+<div id="root"></div>
+<script>
+// ╔══════════════════════════════════════════════╗
+//   Firebase Realtime Database URL
+const FIREBASE_URL = "https://zhe01-d9c2d-default-rtdb.firebaseio.com/";
+// ╚══════════════════════════════════════════════╝
+
+const e = React.createElement;
+const {useState,useEffect,useCallback,useRef,Fragment} = React;
+
+// ── Config
+const MGR="店長",MGR_PW="810106";
+const PROP_TYPES=["住宅","套房","透天","商辦","店面","土地","其他"];
+const STATUSES=["委託中","同業成交","已結案"];
+const STT={"委託中":"#2563eb","同業成交":"#d97706","已結案":"#9ca3af"};
+const CTYPES=["一般委託","專任委託"];
+const BIDS=["首購","第二戶","二戶以上"];
+const PKGS=["不需要","平面車位","機械車位","都可以"];
+const REACS=["非常有興趣","有興趣","普通","沒興趣"];
+const TEMPS=["隨和好說話","謹慎型","急性子","強硬型","猶豫不決","主見強烈","其他"];
+const BDGS=["500萬以下","500-800萬","800-1000萬","1000-1200萬","1200-1500萬","1500-2000萬","2000-3000萬","3000萬以上"];
+const DEV_ST=["初步接觸","持續拜訪","有意願","猶豫中","婉拒","已簽回"];
+const DEV_CLR={"初步接觸":"#7c3aed","持續拜訪":"#2563eb","有意願":"#16a34a","猶豫中":"#d97706","婉拒":"#9ca3af","已簽回":"#c8973a"};
+const LOG_TYPES=["電話聯繫","親自拜訪","Line訊息","其他"];
+const BTYPES=["大樓","透天","別墅","店面","公寓","其他"];
+const FLOOR_PREFS=["低樓層(1-5F)","中樓層(6-15F)","高樓層(16F以上)","無偏好"];
+const TABOO_FLOORS=["頂樓","4樓","2樓","13樓","其他忌諱樓層"];
+const RANKS=["普專","高專"];
+const RANK_CFG={"普專":{base:33000,comm:15,name:"普通專員"},"高專":{base:0,comm:42,name:"高級專員"}};
+const ACC_TIERS=[{min:0,max:200,rate:40},{min:200,max:350,rate:42},{min:350,max:450,rate:43},{min:450,max:550,rate:44},{min:550,max:750,rate:45},{min:750,max:1000,rate:46},{min:1000,max:Infinity,rate:46}];
+// 季獎金分段累進（業績=傭金萬元）- 見公司規則
+// ── 斡旋 helpers
+function priceDiff(nego,floor){
+  if(!nego||!floor)return null;
+  return Math.round((Number(nego)-Number(floor))*10)/10;
+}
+function calcCommission(totalWan,commRate){
+  const tier=ACC_TIERS.find(t=>totalWan>=t.min&&totalWan<t.max)||ACC_TIERS[ACC_TIERS.length-1];
+  return Math.round(totalWan*10000*tier.rate/100);
+}
+function calcQBonus(qWan){
+  // 分段累進：0-30萬無 / 30-80萬×1% / 80-120萬×3% / 120萬↑×5%
+  if(!qWan||qWan<=30)return 0;
+  let b=0;
+  b+=( Math.min(qWan,80)-30 )*10000*0.01;    // 30-80萬段 ×1%
+  if(qWan>80) b+=( Math.min(qWan,120)-80 )*10000*0.03; // 80-120萬段 ×3%
+  if(qWan>120) b+=( qWan-120 )*10000*0.05;              // 120萬↑段 ×5%
+  return Math.round(b);
+}
+function calcYearEnd(yearWan){return Math.round(yearWan*10000*0.01);}
+function getQKey(){const d=new Date();return d.getFullYear()+"Q"+Math.ceil((d.getMonth()+1)/3);}
+function prevYm(){const d=new Date();d.setMonth(d.getMonth()-1);return d.toISOString().slice(0,7);}
+function fmtYm(ym){if(!ym)return"";const [y,m]=ym.split("-");return y+"年"+Number(m)+"月";}
+function getYearKey(){return new Date().getFullYear().toString();}
+function txWan(t){return Number(t.commWan||t.totalComm||0);}
+const TERMS=["現況交屋","需動撥","有滲漏水","有壁癌","其他特殊條款"];
+const AVATARS={
+  "貓咪":["🐱","😺","😸","🙀","😹","😻","🐈","🐈‍⬛"],
+  "狗狗":["🐶","🐕","🦮","🐩","🐾","🦊","🐺"],
+  "植物":["🌿","🌸","🌺","🌻","🌴","🎋","🍀","🌵"],
+  "人物":["😊","😎","🥳","🤩","🙋","💪","🫡","👩‍💼","👨‍💼"],
+  "寶可夢":["⚡","🔥","💧","🌿","🌟","👻","🐲","🧊","🌙","🪨","🌊","✨"],
+  "遊戲角色":["🎮","👾","🕹️","🎯","🏆","⚔️","🛡️","🧙","🧝","🦸","🦹","🐉"],
+  "特別":["🍀","🌈","💫","⭐","🌙","☀️","🎪","🎭","🃏","🎲","🎨","🎬"],
+};
+// Pixel art avatar SVGs (stored as keys)
+const PIXEL_AVATARS={
+  "ピカチュウ":`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="36" height="36" style="image-rendering:pixelated">
+    <rect width="16" height="16" fill="#1a1a2e"/>
+    <rect x="3" y="2" width="10" height="8" rx="2" fill="#FFD700"/>
+    <rect x="2" y="5" width="2" height="3" fill="#FFD700"/>
+    <rect x="12" y="5" width="2" height="3" fill="#FFD700"/>
+    <rect x="5" y="4" width="2" height="2" fill="#1a1a1a"/>
+    <rect x="9" y="4" width="2" height="2" fill="#1a1a1a"/>
+    <rect x="6" y="4" width="1" height="1" fill="#fff"/>
+    <rect x="10" y="4" width="1" height="1" fill="#fff"/>
+    <rect x="4" y="3" width="3" height="1" fill="#cc8800"/>
+    <rect x="9" y="3" width="3" height="1" fill="#cc8800"/>
+    <rect x="6" y="7" width="4" height="1" fill="#cc4444"/>
+    <rect x="5" y="8" width="6" height="1" fill="#cc4444"/>
+    <rect x="6" y="9" width="4" height="1" fill="#FFD700"/>
+    <rect x="2" y="1" width="2" height="2" fill="#1a1a1a"/>
+    <rect x="12" y="1" width="2" height="2" fill="#1a1a1a"/>
+    <rect x="2" y="1" width="1" height="3" fill="#FFD700"/>
+    <rect x="13" y="1" width="1" height="3" fill="#FFD700"/>
+    <rect x="5" y="11" width="6" height="3" fill="#FFD700"/>
+    <rect x="4" y="12" width="2" height="2" fill="#cc8800"/>
+    <rect x="10" y="12" width="2" height="2" fill="#cc8800"/>
+  </svg>`,
+  "GD貓":`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="36" height="36" style="image-rendering:pixelated">
+    <rect width="16" height="16" fill="#1a1a2e"/>
+    <rect x="3" y="3" width="10" height="9" rx="2" fill="#888"/>
+    <rect x="2" y="5" width="2" height="3" fill="#888"/>
+    <rect x="12" y="5" width="2" height="3" fill="#888"/>
+    <rect x="3" y="3" width="2" height="2" fill="#888"/>
+    <rect x="11" y="3" width="2" height="2" fill="#888"/>
+    <rect x="3" y="2" width="1" height="2" fill="#888"/>
+    <rect x="12" y="2" width="1" height="2" fill="#888"/>
+    <rect x="5" y="5" width="2" height="2" fill="#00ccff"/>
+    <rect x="9" y="5" width="2" height="2" fill="#00ccff"/>
+    <rect x="5" y="5" width="1" height="1" fill="#fff"/>
+    <rect x="9" y="5" width="1" height="1" fill="#fff"/>
+    <rect x="7" y="7" width="2" height="1" fill="#555"/>
+    <rect x="6" y="8" width="4" height="1" fill="#ff8888"/>
+    <rect x="5" y="9" width="1" height="1" fill="#555"/>
+    <rect x="7" y="9" width="2" height="1" fill="#555"/>
+    <rect x="10" y="9" width="1" height="1" fill="#555"/>
+    <rect x="5" y="11" width="6" height="2" fill="#777"/>
+    <rect x="4" y="12" width="2" height="1" fill="#666"/>
+    <rect x="10" y="12" width="2" height="1" fill="#666"/>
+    <rect x="1" y="1" width="3" height="1" fill="#ffdd00"/>
+    <rect x="1" y="2" width="1" height="3" fill="#ffdd00"/>
+  </svg>`,
+  "藍貓":`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="36" height="36" style="image-rendering:pixelated">
+    <rect width="16" height="16" fill="#1a1a2e"/>
+    <rect x="3" y="4" width="10" height="8" rx="1" fill="#4488cc"/>
+    <rect x="3" y="4" width="2" height="2" fill="#4488cc"/>
+    <rect x="11" y="4" width="2" height="2" fill="#4488cc"/>
+    <rect x="3" y="3" width="1" height="2" fill="#4488cc"/>
+    <rect x="12" y="3" width="1" height="2" fill="#4488cc"/>
+    <rect x="2" y="6" width="2" height="3" fill="#4488cc"/>
+    <rect x="12" y="6" width="2" height="3" fill="#4488cc"/>
+    <rect x="5" y="6" width="2" height="2" fill="#fff"/>
+    <rect x="9" y="6" width="2" height="2" fill="#fff"/>
+    <rect x="5" y="6" width="1" height="1" fill="#222"/>
+    <rect x="9" y="6" width="1" height="1" fill="#222"/>
+    <rect x="7" y="8" width="2" height="1" fill="#cc6688"/>
+    <rect x="6" y="9" width="4" height="1" fill="#cc6688"/>
+    <rect x="5" y="11" width="6" height="2" fill="#3377bb"/>
+    <rect x="4" y="12" width="2" height="1" fill="#2266aa"/>
+    <rect x="10" y="12" width="2" height="1" fill="#2266aa"/>
+  </svg>`,
+};
+
+// ── Helpers
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const td=()=>new Date().toISOString().split("T")[0];
+const fmt=d=>d?new Date(d).toLocaleDateString("zh-TW"):"-";
+const dTo=d=>{if(!d)return null;return Math.ceil((new Date(d)-new Date())/864e5);};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+Number(n));return x.toISOString().split("T")[0];};
+const comm=n=>n?Number(n).toLocaleString():"-";
+const ym=()=>new Date().toISOString().slice(0,7);
+const lg=k=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch{return null;}};
+const ls=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+
+async function fbLoad(){try{const r=await fetch(FIREBASE_URL+"data.json",{cache:"no-store"});if(!r.ok)return null;return await r.json();}catch{return null;}}
+async function fbSave(d){try{await fetch(FIREBASE_URL+"data.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});}catch{}}
+
+function initData(){return{_v:0,members:[],sellers:[],reports:[],buyers:[],showings:[],transactions:[],featured:[],devLeads:[],devLogs:[],activities:[],announcements:[],negotiations:[],vacations:[],specialDays:[],settings:{monthlyTarget:3,groupTarget:500}};}
+
+function audit(s){
+  const i=[];
+  if(!s.phone)i.push("缺電話");if(!s.address)i.push("缺地址");
+  if(!s.askingPrice)i.push("缺開價");if(!s.hasPhotos)i.push("缺照片");
+  if(!s.hasFloorPlan)i.push("缺格局圖");if(!s.hasVideo)i.push("缺影片");
+  if(s.priceHistory&&s.priceHistory.length){const last=s.priceHistory[s.priceHistory.length-1];if(Math.floor((new Date()-new Date(last.date))/864e5)>30)i.push("開價逾30天未更新");}
+  return i;
+}
+
+// ── UI helpers (using e() = React.createElement)
+function div(cls,style,children){return e("div",{className:cls,style:style||{}},children);}
+function El(tag,props,...kids){return e(tag,props,...kids);}
+
+function Bdg({label,bg,color,style}){
+  return e("span",{className:"bdg",style:{background:bg,color,...style}},label);
+}
+function Chip({label,bg,color}){
+  return e("span",{className:"chip",style:{background:bg,color}},label);
+}
+function Empty({icon,msg}){
+  return e("div",{className:"card",style:{textAlign:"center",padding:48,color:"#c0bcb4"}},
+    e("div",{style:{fontSize:38,marginBottom:10}},icon),
+    e("div",{style:{fontSize:14}},msg)
+  );
+}
+
+function Modal({onClose,children,maxWidth}){
+  return e("div",{className:"modal-bg",onClick:onClose},
+    e("div",{className:"modal-wrap"},
+      e("div",{className:"modal",style:maxWidth?{maxWidth}:{},onClick:ev=>ev.stopPropagation()},
+        children
+      )
+    )
+  );
+}
+
+function FRow({children}){return e("div",{style:{display:"flex",flexDirection:"column",gap:12}},children);}
+function FG2({children}){return e("div",{className:"g2"},children);}
+function FG3({children}){return e("div",{className:"g3"},children);}
+function FItem({label,children}){return e("div",null,e("div",{className:"lbl"},label),children);}
+function FBtns({onClose,onSave,saveLabel}){
+  return e("div",{style:{display:"flex",gap:8,marginTop:18,justifyContent:"flex-end"}},
+    e("button",{className:"btn bo",onClick:onClose},"取消"),
+    e("button",{className:"btn bp",onClick:onSave},saveLabel||"儲存")
+  );
+}
+function Inp({value,onChange,type,placeholder,style}){
+  return e("input",{className:"inp",value:value||"",onChange,type:type||"text",placeholder:placeholder||"",style:style||{}});
+}
+function Sel({value,onChange,options,children}){
+  return e("select",{className:"sel",value:value||"",onChange},
+    children||(options||[]).map(o=>e("option",{key:o.v||o,value:o.v!==undefined?o.v:o},o.l||o))
+  );
+}
+function Ta({value,onChange,placeholder,style}){
+  return e("textarea",{className:"ta",value:value||"",onChange,placeholder:placeholder||"",style:style||{}});
+}
+function Chk({checked,onChange,label,style}){
+  return e("label",{style:{display:"flex",alignItems:"center",gap:8,cursor:"pointer",fontSize:13,...style}},
+    e("input",{type:"checkbox",checked:!!checked,onChange,style:{accentColor:"var(--nv)",width:16,height:16}}),
+    label
+  );
+}
+
+function RejectModal({onClose,onSubmit}){
+  const [r,setR]=useState("");
+  return e(Modal,{onClose,maxWidth:380},
+    e("div",{style:{fontWeight:700,fontSize:16,color:"var(--er)",marginBottom:14}},"退回原因"),
+    e(Ta,{value:r,onChange:ev=>setR(ev.target.value),placeholder:"請說明退回原因..."}),
+    e("div",{style:{display:"flex",gap:8,marginTop:14,justifyContent:"flex-end"}},
+      e("button",{className:"btn bo",onClick:onClose},"取消"),
+      e("button",{className:"btn be",onClick:()=>{if(!r)return alert("請填寫原因");onSubmit(r);}},"確認退回")
+    )
+  );
+}
+
+function AvatarPicker({ctx}){
+  const {data,save,user}=ctx;
+  const [open,setOpen]=useState(false);
+  const cur=user.avatar||"👤";
+  if(!open)return e("button",{onClick:()=>setOpen(true),style:{background:"none",border:"1px solid #889abb44",borderRadius:8,padding:"2px 7px",cursor:"pointer",fontSize:18,color:"#fff"}},cur);
+  return e("div",{style:{position:"relative"}},
+    e("div",{style:{position:"absolute",right:0,top:30,width:280,background:"#fff",border:"1px solid var(--bd)",borderRadius:12,boxShadow:"0 8px 24px #00000020",zIndex:600,padding:14}},
+      e("div",{style:{fontWeight:700,fontSize:13,color:"var(--nv)",marginBottom:10,display:"flex",justifyContent:"space-between"}},
+        "選擇頭像",e("button",{onClick:()=>setOpen(false),style:{background:"none",border:"none",cursor:"pointer",fontSize:14,color:"var(--tl)"}},"✕")
+      ),
+      Object.entries(AVATARS).map(([cat,emojis])=>e("div",{key:cat,style:{marginBottom:8}},
+        e("div",{style:{fontSize:10,color:"var(--tl)",marginBottom:4}},cat),
+        e("div",{style:{display:"flex",gap:4,flexWrap:"wrap",marginBottom:8}},
+          emojis.map(em=>e("button",{key:em,onClick:()=>{
+            const newUser={...user,avatar:em};
+            ls("pm-u",newUser);
+            save({members:(data.members||[]).map(m=>m.name===user.name?{...m,avatar:em}:m)});
+            setOpen(false);
+            // reload user from storage - force re-render
+            window.location.reload();
+          },style:{fontSize:22,padding:"3px 5px",border:"2px solid "+(cur===em?"var(--nv)":"var(--bd)"),borderRadius:7,background:cur===em?"#2d6a8f18":"transparent",cursor:"pointer"}},em))
+        )
+      ))
+    )
+  );
+}
+
+
+// ── Member Filter (manager only)
+function MemberFilter({ctx,value,onChange}){
+  const {isM,allM}=ctx;
+  if(!isM)return null;
+  return e("select",{
+    className:"inp",
+    value:value||"",
+    onChange:ev=>onChange(ev.target.value),
+    style:{width:"auto",padding:"6px 10px",fontSize:12,background:"#f5f3ff",border:"1.5px solid #ddd6fe",color:"#7c3aed",borderRadius:8}
+  },
+    e("option",{value:""},"👥 全部組員"),
+    allM.map(m=>e("option",{key:m.name,value:m.name},(m.avatar||(m.name===MGR?"🐱":"👤"))+" "+m.name))
+  );
+}
+
+
+// ── Bell + Announcement components
+function BellIcon({ctx,isM}){
+  const {data,user}=ctx;
+  const [open,setOpen]=useState(false);
+  const activities=data.activities||[];
+  const sellers=data.sellers||[];
+  const buyers=data.buyers||[];
+  const showings=data.showings||[];
+  const reports=data.reports||[];
+  const now=Date.now();
+  const WEEK=7*864e5;
+
+  // Build smart notifications
+  const notifications=[];
+
+  if(isM){
+    // Manager: recent member activity
+    [...activities].reverse().slice(0,15).forEach(a=>{
+      notifications.push({id:a.id||a.ts,type:"activity",actor:a.actor,text:a.action+" "+a.detail,ts:a.ts,emoji:"📝"});
+    });
+    // Manager: cases expiring in 7 days
+    sellers.filter(s=>!s.isInv&&s.status!=="已結案"&&s.nextContact).forEach(s=>{
+      const d=Math.ceil((new Date(s.nextContact)-new Date())/864e5);
+      if(d>=0&&d<=7)notifications.push({id:"exp-"+s.id,type:"expiry",text:s.ownerName+"（"+s.memberId+"）回報還剩"+d+"天",ts:new Date(s.nextContact).toISOString(),emoji:"⏰"});
+      if(d<0&&d>=-3)notifications.push({id:"od-"+s.id,type:"overdue",text:s.ownerName+"（"+s.memberId+"）逾期"+Math.abs(d)+"天未回報",ts:new Date(s.nextContact).toISOString(),emoji:"⚠️"});
+    });
+  } else {
+    // Member: own expiring cases
+    sellers.filter(s=>s.memberId===user.name&&!s.isInv&&s.status!=="已結案"&&s.nextContact).forEach(s=>{
+      const d=Math.ceil((new Date(s.nextContact)-new Date())/864e5);
+      if(d>=0&&d<=7)notifications.push({id:"exp-"+s.id,type:"expiry",text:"屋主「"+s.ownerName+"」回報還剩"+d+"天",ts:new Date(s.nextContact).toISOString(),emoji:"⏰"});
+      if(d<0)notifications.push({id:"od-"+s.id,type:"overdue",text:"屋主「"+s.ownerName+"」逾期"+Math.abs(d)+"天！",ts:new Date(s.nextContact).toISOString(),emoji:"🚨"});
+    });
+    // Member: buyers with no showing in 7 days
+    buyers.filter(b=>b.memberId===user.name).forEach(b=>{
+      const bsh=showings.filter(s=>s.buyerId===b.id).sort((a,x)=>(x.date||"").localeCompare(a.date||""));
+      const lastDate=bsh[0]?new Date(bsh[0].date):new Date(b.createdAt||0);
+      const daysSince=Math.floor((now-lastDate.getTime())/864e5);
+      if(daysSince>=7)notifications.push({id:"buyer-"+b.id,type:"inactive_buyer",text:"買方「"+b.name+"」已"+daysSince+"天未聯絡",ts:lastDate.toISOString(),emoji:"👥"});
+    });
+    // Member: own recent activities
+    [...activities].filter(a=>a.actor===user.name).reverse().slice(0,5).forEach(a=>{
+      notifications.push({id:a.id||a.ts,type:"activity",text:a.action+" "+a.detail,ts:a.ts,emoji:"📝"});
+    });
+  }
+
+  // Sort by ts desc
+  notifications.sort((a,b)=>(b.ts||"").localeCompare(a.ts||""));
+  const lastSeen=lg("pm-bell-seen")||0;
+  const unseen=notifications.filter(n=>new Date(n.ts).getTime()>lastSeen).length;
+  const markSeen=()=>{ls("pm-bell-seen",Date.now());setOpen(o=>!o);};
+  const timeAgo=ts=>{
+    const d=Math.floor((Date.now()-new Date(ts))/1000);
+    if(d<60)return "剛剛";if(d<3600)return Math.floor(d/60)+"分前";
+    if(d<86400)return Math.floor(d/3600)+"小時前";
+    return Math.floor(d/86400)+"天前";
+  };
+
+  return e("div",{style:{position:"relative"}},
+    e("button",{onClick:markSeen,style:{background:"none",border:"none",cursor:"pointer",position:"relative",padding:"4px 8px",display:"flex",alignItems:"center"}},
+      e("span",{style:{fontSize:22}},"🔔"),
+      unseen>0&&e("span",{style:{position:"absolute",top:0,right:2,background:"#e53e3e",color:"#fff",borderRadius:"50%",width:16,height:16,fontSize:10,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700}},unseen>9?"9+":unseen)
+    ),
+    open&&e("div",{style:{position:"absolute",right:0,top:36,width:300,maxHeight:420,overflowY:"auto",background:"#fff",border:"1px solid var(--bd)",borderRadius:12,boxShadow:"0 8px 32px #00000020",zIndex:600}},
+      e("div",{style:{padding:"12px 14px",borderBottom:"1px solid var(--bd)",fontWeight:700,fontSize:13,color:"var(--nv)",display:"flex",justifyContent:"space-between"}},
+        "🔔 通知",
+        e("button",{onClick:()=>setOpen(false),style:{background:"none",border:"none",cursor:"pointer",fontSize:16,color:"var(--tl)"}},"✕")
+      ),
+      notifications.length===0&&e("div",{style:{padding:24,textAlign:"center",color:"var(--tl)",fontSize:13}},"暫無通知"),
+      notifications.slice(0,20).map((n,i)=>e("div",{key:n.id||i,style:{padding:"10px 14px",borderBottom:"1px solid #f5f5f5",fontSize:12,borderLeft:"3px solid "+(n.type==="overdue"||n.type==="inactive_buyer"?"#e53e3e":n.type==="expiry"?"#d97706":"#e5e1d8")}},
+        e("div",{style:{display:"flex",justifyContent:"space-between",marginBottom:2}},
+          e("span",{style:{fontWeight:600,color:"var(--nv)"}},(n.emoji||"📌")+" "+(n.actor||"")),
+          e("span",{style:{color:"var(--tl)",fontSize:11}},timeAgo(n.ts))
+        ),
+        e("div",{style:{color:"#4a5568"}},n.text)
+      ))
+    )
+  );
+}
+
+function AnnouncementBar({ctx}){
+  const {data,isM,save}=ctx;
+  const anns=data.announcements||[];
+  const active=anns.filter(a=>a.active);
+  if(!active.length&&!isM)return null;
+  return e("div",{style:{background:"linear-gradient(90deg,#1a4a6b,#2d6a8f)",padding:"0 12px",overflow:"hidden",position:"relative"}},
+    active.length>0&&e("div",{style:{
+      display:"flex",alignItems:"center",padding:"6px 0",gap:8
+    }},
+      e("span",{style:{color:"#c8a96a",fontSize:13,fontWeight:700,flexShrink:0}},"📢"),
+      e("div",{style:{overflow:"hidden",flex:1}},
+        e("marquee",{behavior:"scroll",direction:"left",scrollamount:3,style:{color:"#fff",fontSize:13}},
+          active.map(a=>a.text).join("　　★　　")
+        )
+      ),
+      isM&&e("button",{style:{display:"none",border:"none",color:"#c8a96a",cursor:"pointer",fontSize:11,flexShrink:0}})
+    ),
+    isM&&e("div",{style:{padding:"4px 0",display:"flex",gap:6,alignItems:"center"}},
+      e("span",{style:{color:"#c8a96a",fontSize:11,flexShrink:0}},"跑馬燈管理"),
+      e(AnnouncementManager,{ctx})
+    )
+  );
+}
+
+function AnnouncementManager({ctx}){
+  const {data,save,allM}=ctx;
+  const [text,setText]=useState("");
+  const [target,setTarget]=useState("all");
+  const [show,setShow]=useState(false);
+  const anns=data.announcements||[];
+  if(!show)return e("button",{onClick:()=>setShow(true),style:{background:"#c8a96a22",border:"1px solid #c8a96a44",borderRadius:6,padding:"2px 8px",color:"#c8a96a",cursor:"pointer",fontSize:11}},"＋ 新增公告");
+  return e("div",{style:{display:"flex",gap:6,alignItems:"center",flexWrap:"wrap",padding:"4px 0"}},
+    e("input",{style:{flex:1,minWidth:150,background:"#ffffff22",border:"1px solid #ffffff33",borderRadius:6,padding:"4px 8px",color:"#fff",fontSize:12,outline:"none"},value:text,onChange:ev=>setText(ev.target.value),placeholder:"輸入公告內容..."}),
+    e("select",{style:{background:"#1a4a6b",border:"1px solid #c8a96a44",borderRadius:6,padding:"4px 8px",color:"#fff",fontSize:11},value:target,onChange:ev=>setTarget(ev.target.value)},
+      e("option",{value:"all"},"全體"),
+      allM.filter(m=>m.role!=="manager").map(m=>e("option",{key:m.name,value:m.name},m.name))
+    ),
+    e("button",{onClick:()=>{
+      if(!text.trim())return;
+      const ann={id:uid(),text:text.trim(),target,active:true,ts:new Date().toISOString()};
+      save({announcements:[...anns,ann]});setText("");setShow(false);
+    },style:{background:"#c8a96a",border:"none",borderRadius:6,padding:"4px 10px",color:"#1a4a6b",cursor:"pointer",fontSize:11,fontWeight:700}},"發布"),
+    e("button",{onClick:()=>setShow(false),style:{background:"none",border:"none",color:"#c8a96a",cursor:"pointer",fontSize:14}},"✕"),
+    anns.filter(a=>a.active).length>0&&e("button",{onClick:()=>save({announcements:anns.map(a=>({...a,active:false}))}),style:{background:"none",border:"1px solid #e5555544",borderRadius:6,padding:"2px 8px",color:"#ff8888",cursor:"pointer",fontSize:11}},"清除全部")
+  );
+}
+
+
+// ── Tools Panel
+function ToolsPanel(){
+  const [open,setOpen]=useState(false);
+  const tools=[
+    {name:"房地合一計算機",emoji:"🏠",url:"https://sweet-piroshki-06063e.netlify.app/"},
+    {name:"舊制房地合一",emoji:"📋",url:"https://boisterous-marigold-c8078f.netlify.app/"},
+    {name:"房貸試算",emoji:"🏦",url:"https://graceful-jelly-3882b0.netlify.app/"},
+    {name:"公益出租人稅金",emoji:"📑",url:"https://spiffy-taiyaki-2d86dc.netlify.app/"},
+  ];
+  return e("div",{style:{position:"fixed",bottom:20,right:16,zIndex:300}},
+    open&&e("div",{style:{position:"absolute",bottom:52,right:0,background:"#fff",border:"1px solid var(--bd)",borderRadius:14,boxShadow:"0 8px 32px #00000025",padding:"12px",minWidth:200}},
+      e("div",{style:{fontWeight:700,fontSize:13,color:"var(--nv)",marginBottom:10,paddingBottom:8,borderBottom:"1px solid var(--bd)"}},"🛠 輔助工具"),
+      tools.map(t=>e("a",{key:t.name,href:t.url,target:"_blank",
+        style:{display:"flex",alignItems:"center",gap:10,padding:"9px 10px",borderRadius:8,textDecoration:"none",color:"var(--t)",fontSize:13,fontWeight:500,transition:"background .15s"},
+        onMouseEnter:ev=>ev.currentTarget.style.background="#f3f1ed",
+        onMouseLeave:ev=>ev.currentTarget.style.background="transparent"},
+        e("span",{style:{fontSize:20}},t.emoji),
+        e("span",null,t.name),
+        e("span",{style:{marginLeft:"auto",color:"var(--tl)",fontSize:11}},"↗")
+      ))
+    ),
+    e("button",{onClick:()=>setOpen(o=>!o),style:{
+      width:48,height:48,borderRadius:"50%",
+      background:open?"var(--nv)":"linear-gradient(135deg,#c8a96a,#e8c06a)",
+      border:"none",cursor:"pointer",fontSize:22,
+      boxShadow:"0 4px 16px #00000030",
+      display:"flex",alignItems:"center",justifyContent:"center",
+      transition:"all .2s"
+    }},open?"✕":"🛠")
+  );
+}
+
+
+// ── Taiwan Clock
+function TaiwanClock(){
+  const [now,setNow]=useState(()=>new Date());
+  useEffect(()=>{
+    const t=setInterval(()=>setNow(new Date()),1000);
+    return()=>clearInterval(t);
+  },[]);
+  // Taiwan is UTC+8
+  const tw=new Date(now.getTime()+8*3600000);
+  const y=tw.getUTCFullYear();
+  const mo=tw.getUTCMonth()+1;
+  const d=tw.getUTCDate();
+  const h=String(tw.getUTCHours()).padStart(2,"0");
+  const mi=String(tw.getUTCMinutes()).padStart(2,"0");
+  const s=String(tw.getUTCSeconds()).padStart(2,"0");
+  const wdays=["日","一","二","三","四","五","六"];
+  const wd=wdays[tw.getUTCDay()];
+  return e("div",{style:{
+    fontSize:10,color:"#aabbcc",lineHeight:1.5,textAlign:"right"
+  }},
+    e("div",null,y+"年"+mo+"月"+d+"日（"+wd+"）"),
+    e("div",{style:{fontSize:12,color:"#c8d8e8",fontWeight:600,letterSpacing:1}},h+":"+mi+":"+s)
+  );
+}
+
+
+// ── App
+function App(){
+  const [user,setUser]=useState(()=>lg("pm-u"));
+  const [data,setData]=useState(()=>{const saved=lg("pm-d");return saved?{...initData(),...saved}:initData();});
+  const [mod,setMod]=useState("dash");
+  const [syncAt,setSyncAt]=useState("");
+  const [syncing,setSyncing]=useState(false);
+  const vRef=useRef(data._v||0);
+
+  const pushData=useCallback(nd=>{
+    const x={...nd,_v:Date.now()};
+    vRef.current=x._v;setData(x);ls("pm-d",x);fbSave(x);
+  },[]);
+
+  const logActivity=useCallback((actor,action,detail)=>{
+    // Just update activities in localStorage/Firebase without triggering re-render loop
+    const stored=lg("pm-d")||{};
+    const entry={id:uid(),actor,action,detail,ts:new Date().toISOString()};
+    const updated={...stored,activities:[...((stored.activities||[]).slice(-99)),entry],_v:Date.now()};
+    ls("pm-d",updated);fbSave(updated);
+  },[]);
+
+  useEffect(()=>{
+    async function pull(){
+      setSyncing(true);
+      try{
+        const fb=await fbLoad();
+        if(fb&&(fb._v||0)>vRef.current){
+          const merged={...initData(),...fb};
+          vRef.current=merged._v||0;setData(merged);ls("pm-d",merged);setSyncAt(new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"}));
+        }
+      }catch(err){console.error(err);}
+      setSyncing(false);
+    }
+    pull();const t=setInterval(pull,12000);return()=>clearInterval(t);
+  },[]);
+
+  const save=useCallback(u=>pushData({...data,...u}),[data,pushData]);
+  const getAvatar=useCallback(name=>{
+    if(!name)return"👤";
+    if(name===MGR)return"🐱";
+    const m=(data.members||[]).find(x=>x.name===name);
+    return m?m.avatar||"👤":"👤";
+  },[data.members]);
+  const isM=user&&user.role==="manager";
+  const login=u=>{
+    setUser(u);ls("pm-u",u);
+    // Track login time in members
+    if(u.role!=="manager"){
+      const updated={...data,members:(data.members||[]).map(m=>m.name===u.name?{...m,lastLogin:new Date().toISOString()}:m),_v:Date.now()};
+      setData(updated);ls("pm-d",updated);fbSave(updated);
+    }
+  };
+  const logout=()=>{setUser(null);ls("pm-u",null);};
+
+  if(!user)return e(LoginScreen,{members:data.members,onLogin:login});
+
+  const allM=[{name:MGR,role:"manager"},...(data.members||[])];
+  const _sellers=data.sellers||[];
+  const _buyers=data.buyers||[];
+  const myS=isM?_sellers:_sellers.filter(s=>s.memberId===user.name);
+  const myB=isM?_buyers:_buyers.filter(b=>b.memberId===user.name);
+  const pend=(data.reports||[]).filter(r=>r&&r.status==="pending");
+  const ctx={user,isM,data,save,myS,myB,pend,allM,getAvatar,logActivity};
+
+  const tabs=[["dash","🏡 儀表板"],["dev","🔍 待開發"],["sell","👤 屋主"],["buy","🪙 買方"],["feat","⭐ 強銷案"],["tx","🏆 成交"],["welfare","🎁 福利"],...(isM?[["acct","⚙️ 帳號"]]:[] )];
+
+  return e("div",{style:{minHeight:"100vh",background:"#f3f1ed"}},
+    // Header
+    e("div",{style:{background:"var(--nv)",position:"sticky",top:0,zIndex:200,boxShadow:"0 2px 12px #00000030"}},
+      e("div",{style:{maxWidth:880,margin:"0 auto",padding:"0 12px"}},
+        e("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",height:50}},
+          e("div",{style:{display:"flex",alignItems:"center",gap:10}},
+            e("div",{style:{width:38,height:38,flexShrink:0}},
+              e("svg",{viewBox:"0 0 100 100",width:38,height:38},
+                e("circle",{cx:50,cy:50,r:48,fill:"#1a4a6b",stroke:"#c8a96a",strokeWidth:3}),
+                e("circle",{cx:50,cy:50,r:40,fill:"none",stroke:"#c8a96a",strokeWidth:1.5}),
+                e("text",{x:50,y:30,textAnchor:"middle",fontSize:14,fill:"#c8a96a",fontFamily:"serif"},"蘇"),
+                e("line",{x1:50,y1:38,x2:50,y2:70,stroke:"#c8a96a",strokeWidth:1.5}),
+                e("line",{x1:30,y1:54,x2:70,y2:54,stroke:"#c8a96a",strokeWidth:1.5}),
+                e("circle",{cx:50,cy:54,r:5,fill:"#c8a96a"}),
+                e("circle",{cx:50,cy:54,r:2.5,fill:"#1a4a6b"})
+              )
+            ),
+            e("div",null,
+              e("div",{className:"sf",style:{fontSize:13,fontWeight:700,color:"#e07b54",letterSpacing:"1.5px"}},"LA個蘇組"),
+              e("div",{style:{fontSize:9,color:"#aabbcc",marginTop:2,letterSpacing:"3px",fontSize:10}},"─ 回報系統 ─")
+            ),
+            e(TaiwanClock,null)
+          ),
+          e("div",{style:{display:"flex",gap:6,alignItems:"center"}},
+            pend.length>0&&isM&&e("span",{className:"bdg pu",style:{background:"#ff222222",color:"#ff7777",border:"1px solid #ff444444"}},pend.length+" 待審"),
+            e("span",{style:{fontSize:10,color:syncing?"#f59e0b":"#4ade8088"}},syncing?"⟳":syncAt?"✓ "+syncAt:""),
+            e("span",{style:{fontSize:11,color:"#8899bb"}},(isM?"🐱 ":"")+user.name),
+            e(BellIcon,{ctx,isM}),
+            !isM&&e(AvatarPicker,{ctx}),
+            e("button",{className:"btn bo bsm",style:{color:"#889abb",borderColor:"#889abb44",fontSize:11,padding:"4px 10px"},onClick:logout},"登出")
+          )
+        )
+      ),
+      e("div",{style:{maxWidth:880,margin:"0 auto",display:"flex",overflowX:"auto",scrollbarWidth:"none",padding:"0 12px"}},
+        tabs.map(([t,l])=>e("button",{key:t,onClick:()=>setMod(t),style:{padding:"9px 13px",fontSize:12,fontWeight:600,border:"none",borderBottom:mod===t?"2.5px solid #c8973a":"2.5px solid transparent",background:"none",color:mod===t?"#c8973a":"#7a8eaa",cursor:"pointer",fontFamily:"inherit",flexShrink:0,whiteSpace:"nowrap"}},l))
+      )
+    ),
+    // Tools panel (floating)
+    e(ToolsPanel,null),
+    // Announcement bar
+    e(AnnouncementBar,{ctx}),
+    // Content
+    e("div",{style:{maxWidth:880,margin:"0 auto",padding:"16px 12px 70px"}},
+      mod==="dash"&&e(Dashboard,{ctx,onNav:setMod}),
+      mod==="dev"&&e(DevModule,{ctx}),
+      mod==="sell"&&e(SellersModule,{ctx}),
+      mod==="buy"&&e(BuyersModule,{ctx}),
+      mod==="feat"&&e(FeaturedModule,{ctx}),
+      mod==="tx"&&e(TxModule,{ctx}),
+        mod==="welfare"&&e(WelfareModule,{ctx}),
+        mod==="acct"&&isM&&e(AccountsModule,{ctx})
+    )
+  );
+}
+
+// ── Login
+function LoginScreen({members,onLogin}){
+  const [role,setRole]=useState("member");
+  const [name,setName]=useState("");
+  const [pw,setPw]=useState("");
+  const [err,setErr]=useState("");
+  const go=()=>{
+    setErr("");
+    if(role==="manager"){
+        const mgrPw=(data.settings&&data.settings.mgrPw)||MGR_PW;
+        if(pw!==mgrPw)return setErr("密碼錯誤");
+        const mgrName=(data.settings&&data.settings.mgrName)||MGR;
+        const mgrAv=(data.settings&&data.settings.mgrAvatar)||"🐱";
+        onLogin({name:mgrName,role:"manager",avatar:mgrAv});
+      }
+    else{
+      if(!name.trim())return setErr("請輸入名稱");
+      const m=(members||[]).find(x=>x.name===name.trim());
+      if(!m)return setErr("查無此帳號，請聯絡店長");
+      if(m.password!==pw)return setErr("密碼錯誤");
+      onLogin({name:m.name,role:"member",avatar:m.avatar||"👤"});
+    }
+  };
+  return e("div",{style:{minHeight:"100vh",background:"var(--bg)",display:"flex",alignItems:"center",justifyContent:"center",padding:16}},
+    e("div",{style:{width:"100%",maxWidth:380}},
+      e("div",{style:{textAlign:"center",marginBottom:32}},
+        e("div",{style:{margin:"0 auto 14px",width:90,height:90}},
+          e("svg",{viewBox:"0 0 100 100",width:90,height:90},
+            e("circle",{cx:50,cy:50,r:48,fill:"#1a4a6b",stroke:"#c8a96a",strokeWidth:3}),
+            e("circle",{cx:50,cy:50,r:42,fill:"none",stroke:"#c8a96a",strokeWidth:1}),
+            e("circle",{cx:50,cy:50,r:36,fill:"none",stroke:"#c8a96a",strokeWidth:.5}),
+            e("text",{x:50,y:33,textAnchor:"middle",fontSize:18,fill:"#c8a96a",fontFamily:"Noto Serif TC,serif",fontWeight:700},"蘇"),
+            e("line",{x1:50,y1:43,x2:50,y2:80,stroke:"#c8a96a",strokeWidth:2}),
+            e("line",{x1:26,y1:61,x2:74,y2:61,stroke:"#c8a96a",strokeWidth:2}),
+            e("circle",{cx:50,cy:61,r:7,fill:"#c8a96a"}),
+            e("circle",{cx:50,cy:61,r:3.5,fill:"#1a4a6b"}),
+            e("line",{x1:26,y1:61,x2:36,y2:43,stroke:"#c8a96a",strokeWidth:1.5}),
+            e("line",{x1:74,y1:61,x2:64,y2:43,stroke:"#c8a96a",strokeWidth:1.5})
+          )
+        ),
+        e("div",{className:"sf",style:{fontSize:22,fontWeight:700,color:"var(--nv)",letterSpacing:"2px"}},"LA個蘇組"),
+        e("div",{style:{fontSize:11,color:"var(--tl)",marginTop:4,letterSpacing:"3px"}},
+          "─ 回 報 系 統 ─"
+        )
+      ),
+      e("div",{className:"card"},
+        e("div",{style:{marginBottom:14}},
+          e("div",{className:"lbl"},"登入身份"),
+          e("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}},
+            [["member","👤 組員"],["manager","🐱 主管"]].map(([r,l])=>e("button",{key:r,className:"btn",style:{border:"2px solid "+(role===r?"var(--nv)":"var(--bd)"),background:role===r?"#2d6a8f10":"transparent",color:role===r?"var(--nv)":"var(--tl)",padding:"10px 0"},onClick:()=>{setRole(r);setErr("");}},l))
+          )
+        ),
+        role==="member"&&e("div",{style:{marginBottom:14}},e("div",{className:"lbl"},"組員名稱"),e("input",{className:"inp",placeholder:"請輸入名稱",value:name,onChange:ev=>setName(ev.target.value),onKeyDown:ev=>ev.key==="Enter"&&go()})),
+        e("div",{style:{marginBottom:14}},e("div",{className:"lbl"},"密碼"),e("input",{className:"inp",type:"password",placeholder:"請輸入密碼",value:pw,onChange:ev=>setPw(ev.target.value),onKeyDown:ev=>ev.key==="Enter"&&go()})),
+        err&&e("div",{style:{fontSize:12,color:"var(--er)",marginBottom:12,padding:"8px 12px",background:"#fff2f2",borderRadius:8}},"⚠️ "+err),
+        e("button",{className:"btn bp",style:{width:"100%",padding:12,fontSize:14},onClick:go},"登入")
+      )
+    )
+  );
+}
+
+// ── Dashboard
+function Dashboard({ctx,onNav}){
+  const {isM,myS,myB,data,pend,user,save}=ctx;
+  const sellers=data.sellers||[];
+  const buyers=data.buyers||[];
+  const reports=data.reports||[];
+  const devLeads=data.devLeads||[];
+  const transactions=data.transactions||[];
+  const members=data.members||[];
+  const od=myS.filter(s=>!s.isInv&&s.status!=="已結案"&&(dTo(s.nextContact)||0)<0);
+  const sn=myS.filter(s=>!s.isInv&&s.status!=="已結案"&&(dTo(s.nextContact)||999)<=1&&(dTo(s.nextContact)||999)>=0);
+  const mTx=transactions.filter(t=>t.date&&t.date.startsWith(ym()));
+  const mNew=sellers.filter(s=>s.createdAt&&s.createdAt.startsWith(ym())).length;
+  const tgt=(data.settings&&data.settings.monthlyTarget)||3;
+  const pct=Math.min(100,Math.round(mTx.length/tgt*100));
+  const auditProbs=sellers.filter(s=>s.status!=="已結案"&&audit(s).length>0);
+  const myDevAct=(isM?devLeads:devLeads.filter(d=>d.memberId===user.name)).filter(d=>d.status!=="已簽回");
+
+  const mWanTotal=mTx.reduce((s,t)=>s+txWan(t),0);
+  const stats=isM?[
+    {l:"屋主案件",v:sellers.length,c:"#0d2240",nav:"sell"},
+    {l:"📋 待審批",v:pend.length,c:"#b02828",nav:"sell"},
+    {l:"本月業績",v:mWanTotal+"萬",c:"#1a6b47",nav:"tx"},
+    {l:"🎯 待開發",v:myDevAct.length,c:"#7c3aed",nav:"dev"},
+  ]:[
+    {l:"我的屋主",v:myS.length,c:"#0d2240",nav:"sell"},
+    {l:"⚠️ 逾期",v:od.length,c:"#b02828",nav:"sell"},
+    {l:"🎯 待開發",v:myDevAct.length,c:"#7c3aed",nav:"dev"},
+    {l:"👥 我的買方",v:myB.length,c:"#2d6a8f",nav:"buy"},
+  ];
+
+  return e("div",null,
+    e("div",{className:"g4",style:{marginBottom:14}},
+      stats.map(s=>e("div",{key:s.l,className:"card",style:{textAlign:"center",padding:"13px 10px",cursor:s.nav?"pointer":"default",transition:"transform .15s"},
+        onClick:s.nav?()=>onNav(s.nav):undefined,
+        onMouseEnter:s.nav?ev=>{ev.currentTarget.style.transform="translateY(-2px)";ev.currentTarget.style.borderColor="#2d6a8f44";}:undefined,
+        onMouseLeave:s.nav?ev=>{ev.currentTarget.style.transform="";ev.currentTarget.style.borderColor="";}:undefined
+      },
+        e("div",{className:"sf",style:{fontSize:26,fontWeight:700,color:s.c}},s.v),
+        e("div",{style:{fontSize:11,color:"var(--tl)",marginTop:2}},s.l),
+        s.nav&&e("div",{style:{fontSize:10,color:"#2d6a8f",marginTop:3}},"點擊進入 →")
+      ))
+    ),
+
+    isM&&e("div",{className:"card",style:{marginBottom:12}},
+      e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12,flexWrap:"wrap",gap:8}},
+        e("div",null,
+          e("div",{style:{fontWeight:700,fontSize:13,color:"var(--nv)"}},"📈 業績追蹤"),
+          e("div",{style:{fontSize:11,color:"var(--tl)",marginTop:2}},
+  (()=>{
+            const yearWan=transactions.filter(t=>t.date&&t.date.startsWith(getYearKey())).reduce((s,t)=>s+txWan(t),0);
+            const yearTgt=(data.settings||{}).groupTarget||500;
+            const diff=yearTgt-yearWan;
+            return "本月成交："+mTx.reduce((s,t)=>s+txWan(t),0)+"萬 · 年度累計："+yearWan+"萬 / 目標："+yearTgt+"萬 · 距目標還差 "+(diff>0?diff+"萬":"🎉 已達標！");
+          })()
+          )
+        ),
+        e("div",{style:{display:"flex",gap:6,alignItems:"center",fontSize:12,color:"var(--tl)"}},
+          "月目標：",
+          e("input",{className:"inp",type:"number",min:"1",value:tgt,onChange:ev=>save({settings:{...(data.settings||{}),monthlyTarget:Number(ev.target.value)}}),style:{width:56,padding:"3px 8px",fontSize:12}}),"件"
+        )
+      ),
+      e("div",{style:{overflowX:"auto"}},
+        e("table",{className:"tbl"},
+          e("thead",null,e("tr",null,
+            ["組員","本月業績","年度業績","本月進案","新增買方","屋主總數","待開發","本月回報"].map(h=>e("th",{key:h},h))
+          )),
+          e("tbody",null,[...members,{name:MGR}].map(m=>{
+            const mSellers=sellers.filter(s=>s.memberId===m.name);
+            const mTxMonth=transactions.filter(t=>t.date&&t.date.startsWith(ym())&&(t.devId===m.name||t.salesId===m.name));
+            const mTxYear=transactions.filter(t=>t.date&&t.date.startsWith(new Date().getFullYear().toString())&&(t.devId===m.name||t.salesId===m.name));
+            const mNewSellers=mSellers.filter(s=>s.createdAt&&s.createdAt.startsWith(ym())).length;
+            const mNewBuyers=(data.buyers||[]).filter(b=>b.memberId===m.name&&b.createdAt&&b.createdAt.startsWith(ym())).length;
+            const mDevAct=(data.devLeads||[]).filter(d=>d.memberId===m.name&&d.status!=="已簽回"&&d.status!=="婉拒").length;
+            const mReports=(data.reports||[]).filter(r=>r.memberId===m.name&&r.date&&r.date.startsWith(ym())).length;
+            const monthOk=mTxMonth.length>=tgt;
+            return e("tr",{key:m.name},
+              e("td",{style:{fontWeight:600}},(m.name===MGR?"🐱":m.avatar||"👤")+" "+m.name),
+              e("td",null,
+                e("b",{style:{color:monthOk?"var(--ok)":"var(--t)"}},mTxMonth.reduce((s,t)=>s+txWan(t),0)+"萬"),
+                e("div",{style:{fontSize:10,color:"var(--tl)"}},mTxMonth.length+"件 /目標"+tgt+"件")
+              ),
+              e("td",null,
+                e("b",{style:{color:"var(--nv)"}},mTxYear.reduce((s,t)=>s+txWan(t),0)+"萬"),
+                e("div",{style:{fontSize:10,color:"var(--tl)"}},mTxYear.length+"件")
+              ),
+              e("td",null,mNewSellers+"件"),
+              e("td",null,mNewBuyers+"件"),
+              e("td",null,mSellers.length),
+              e("td",null,mDevAct),
+              e("td",null,mReports)
+            );
+          }))
+        )
+      )
+    ),
+
+    isM&&auditProbs.length>0&&e("div",{style:{marginBottom:14}},
+      e("div",{style:{fontWeight:700,fontSize:13,color:"var(--wn)",marginBottom:7}},"🔍 巡檢小幫手（"+auditProbs.length+"件資料不完整）"),
+      auditProbs.slice(0,5).map(s=>e("div",{key:s.id,className:"ay",style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:6}},
+        e("span",null,e("b",null,s.ownerName),s.memberId?" ("+s.memberId+")":""),
+        e("div",null,audit(s).map(x=>e(Chip,{key:x,label:x,bg:"#fef3c7",color:"#92400e"})))
+      ))
+    ),
+
+    od.length>0&&e("div",{style:{marginBottom:14}},
+      e("div",{style:{fontWeight:700,fontSize:13,color:"var(--er)",marginBottom:7}},"⚠️ 逾期未回報（"+od.length+"件）"),
+      od.slice(0,4).map(s=>e("div",{key:s.id,className:"ar"},e("b",null,s.ownerName)," · "+(s.address||"—")+" · 逾期 "+Math.abs(dTo(s.nextContact))+" 天"))
+    ),
+    sn.length>0&&e("div",{style:{marginBottom:14}},
+      e("div",{style:{fontWeight:700,fontSize:13,color:"var(--wn)",marginBottom:7}},"📅 今明到期（"+sn.length+"件）"),
+      sn.map(s=>e("div",{key:s.id,className:"ay"},e("b",null,s.ownerName)," — "+(dTo(s.nextContact)===0?"今天":"明天")+"需回報"))
+    ),
+    isM&&pend.length>0&&e("div",{style:{marginBottom:14}},
+      e("div",{style:{fontWeight:700,fontSize:13,color:"#1d4ed8",marginBottom:7}},"📋 待審批回報（"+pend.length+"件）"),
+      pend.slice(0,3).map(r=>{const s=sellers.find(x=>x.id===r.caseId);return e("div",{key:r.id,className:"ab"},e("b",null,s?s.ownerName:"?")," · "+r.memberId+" · "+fmt(r.date));})
+    ),
+
+
+
+    !isM&&e("div",{className:"card",style:{marginBottom:12}},
+      e("div",{style:{fontWeight:700,fontSize:13,color:"var(--nv)",marginBottom:12}},"📊 我的績效"),
+      e("div",{style:{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8,marginBottom:10}},
+        (()=>{
+          const mWan=transactions.filter(t=>t.date&&t.date.startsWith(ym())&&(t.devId===user.name||t.salesId===user.name)).reduce((s,t)=>s+txWan(t),0);
+          const mCnt=transactions.filter(t=>t.date&&t.date.startsWith(ym())&&(t.devId===user.name||t.salesId===user.name)).length;
+          const yWan=transactions.filter(t=>t.date&&t.date.startsWith(getYearKey())&&(t.devId===user.name||t.salesId===user.name)).reduce((s,t)=>s+txWan(t),0);
+          const yCnt=transactions.filter(t=>t.date&&t.date.startsWith(getYearKey())&&(t.devId===user.name||t.salesId===user.name)).length;
+          const mNewS=(data.sellers||[]).filter(s=>s.memberId===user.name&&s.createdAt&&s.createdAt.startsWith(ym())).length;
+          const mNego=(data.negotiations||[]).filter(n=>n.memberId===user.name&&n.date&&n.date.startsWith(ym())).length;
+          return [
+            {l:"本月業績",v:mWan+"萬",sub:mCnt+"件",c:"var(--ok)"},
+            {l:"年度業績",v:yWan+"萬",sub:yCnt+"件",c:"var(--nv)"},
+            {l:"本月新增委託",v:mNewS+"件",sub:"",c:"#7c3aed"},
+            {l:"本月收斡件數",v:mNego+"件",sub:"",c:"#c2410c"},
+          ].map(s=>e("div",{key:s.l,style:{background:"#f8f7f4",borderRadius:10,padding:"12px 8px",textAlign:"center"}},
+            e("div",{style:{fontSize:20,fontWeight:700,color:s.c}},s.v),
+            e("div",{style:{fontSize:11,color:"var(--tl)",marginTop:2}},s.l)
+          ));
+        })()
+      ),
+      e("div",{style:{fontSize:12,color:"var(--tl)",textAlign:"center"}},
+        "本月回報次數：",e("b",null,(data.reports||[]).filter(r=>r.memberId===user.name&&r.date&&r.date.startsWith(ym())).length)," 次"
+      ),
+      e("div",{className:"dvd"}),
+      e("div",{style:{background:"#f0fdf4",border:"1px solid #86efac",borderRadius:8,padding:"10px 12px",fontSize:12,color:"#166534"}},
+        e("div",{style:{fontWeight:700,marginBottom:6}},"💰 獎金預估"),
+        e("div",{style:{display:"flex",gap:16,flexWrap:"wrap"}},
+          (()=>{
+            const myMember=(data.members||[]).find(m=>m.name===user.name)||{};
+            const myCommRate=myMember.commRate||15;
+            const myRank=myMember.rank||"普專";
+            const myYearWan=transactions.filter(t=>t.date&&t.date.startsWith(getYearKey())&&(t.devId===user.name||t.salesId===user.name)).reduce((s,t)=>s+txWan(t),0);
+            const myQWan=transactions.filter(t=>{if(!t.date)return false;const d=new Date(t.date);const q=Math.ceil((d.getMonth()+1)/3);return d.getFullYear()+"Q"+q===getQKey()&&(t.devId===user.name||t.salesId===user.name);}).reduce((s,t)=>s+txWan(t),0);
+            const qBonus=calcQBonus(myQWan);
+            const tier=ACC_TIERS.find(t=>myYearWan>=t.min&&myYearWan<t.max)||ACC_TIERS[ACC_TIERS.length-1];
+            return [
+              e("div",{key:"rank"},
+                e("b",null,myRank)," · 實際獎金比例 ",
+                e("b",{style:{color:"var(--ok)",fontSize:15}},myCommRate+"%"),
+                e("span",{style:{fontSize:11,color:"var(--tl)",marginLeft:6}},"（由店長設定）")
+              ),
+              myRank==="普專"&&e("div",{key:"base",style:{fontSize:12,color:"var(--tl)"}},
+                "底薪：",e("b",null,"33,000元")," · 獎金比例固定 "+myCommRate+"%，不隨業績跳階"
+              ),
+              myRank==="高專"&&e("div",{key:"tier",style:{fontSize:12,color:"var(--tl)"}},
+                "本年累積業績 ",e("b",null,myYearWan+"萬"),
+                "（系統計算參考階層：",tier.rate,"%，以店長設定 ",myCommRate,"% 為準）"
+              ),
+              e("div",{key:"q"},"本季累計 ",e("b",null,myQWan+"萬")," / 季獎金預估 ",e("b",{style:{color:"var(--ok)"}},myQWan>0?comm(qBonus)+"元":"尚無")),
+              e("div",{key:"qrule",style:{fontSize:11,color:"#aaa",width:"100%"}},"季獎金：30萬↑1% / 80萬↑3% / 120萬↑5%")
+            ];
+          })()
+        )
+      )
+    ),
+    !isM&&e(MemberTargetCard,{ctx}),
+    od.length===0&&sn.length===0&&pend.length===0&&(!isM||auditProbs.length===0)&&
+    e("div",{className:"card",style:{textAlign:"center",padding:48,color:"#c0bcb4"}},
+      e("div",{style:{fontSize:40,marginBottom:10}},"✅"),e("div",null,"目前沒有待處理事項，繼續保持！")
+    )
+  );
+}
+
+// ── Dev Module
+function DevModule({ctx}){
+  const {data,save,user,isM,allM}=ctx;
+  const [view,setView]=useState("list");
+  const [selId,setSelId]=useState(null);
+  const [showAdd,setShowAdd]=useState(false);
+  const [editItem,setEditItem]=useState(null);
+  const [showLog,setShowLog]=useState(false);
+  const [search,setSearch]=useState("");
+  const [flt,setFlt]=useState("active");
+  const [filterMember,setFilterMember]=useState("");
+  const leads=data.devLeads||[];
+  const logs=data.devLogs||[];
+  const myLeads=isM?(filterMember?leads.filter(l=>l.memberId===filterMember||l.memberId2===filterMember):leads):leads.filter(l=>l.memberId===user.name||l.memberId2===user.name);
+  const sel=leads.find(l=>l.id===selId);
+  const selLogs=logs.filter(l=>l.leadId===selId).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||((b.time||"").localeCompare(a.time||"")));
+  const filtered=myLeads.filter(l=>{
+    if(flt==="active"&&(l.status==="婉拒"||l.status==="已簽回"))return false;
+    if(flt==="signed"&&l.status!=="已簽回")return false;
+    if(flt==="rejected"&&l.status!=="婉拒")return false;
+    if(search&&![(l.ownerName||""),(l.address||""),(l.phone||"")].some(x=>x.includes(search)))return false;
+    return true;
+  }).sort((a,b)=>{const o={"初步接觸":0,"持續拜訪":1,"有意願":2,"猶豫中":3,"婉拒":4,"已簽回":5};return (o[a.status]||0)-(o[b.status]||0);});
+
+  if(view==="detail"&&sel){
+    const visits=selLogs.filter(l=>l.type==="親自拜訪").length;
+    const calls=selLogs.filter(l=>l.type==="電話聯繫").length;
+    return e("div",null,
+      e("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:14,flexWrap:"wrap"}},
+        e("button",{className:"btn bo bsm",onClick:()=>{setView("list");setSelId(null);}},"← 返回"),
+        e("div",{style:{flex:1,fontWeight:700,fontSize:15,color:"#7c3aed"}},sel.ownerName),
+        e("button",{className:"btn bo bsm",onClick:()=>{setEditItem(sel);setShowAdd(true);}},"編輯"),
+        e("button",{className:"btn be bsm",onClick:()=>{if(confirm("確定刪除？")){save({devLeads:leads.filter(x=>x.id!==sel.id),devLogs:logs.filter(x=>x.leadId!==sel.id)});setView("list");}}},"刪除")
+      ),
+      sel.status==="已簽回"&&e("div",{style:{background:"#fdf6ea",border:"1px solid #c8973a44",borderRadius:10,padding:"10px 14px",marginBottom:10,color:"var(--wn)",fontWeight:700}},"🎉 已成功簽回委託！"),
+      sel.status==="婉拒"&&e("div",{style:{background:"#f5f3ff",border:"1px solid #ddd6fe",borderRadius:10,padding:"10px 14px",marginBottom:10,color:"#7c3aed"}},"🚫 屋主婉拒，持續關注中"),
+      e("div",{className:"card",style:{marginBottom:12}},
+        e("div",{style:{display:"flex",gap:10,marginBottom:12,flexWrap:"wrap"}},
+          [{v:visits,l:"拜訪次數",c:"#7c3aed",bg:"#f5f3ff"},{v:calls,l:"電話次數",c:"#2563eb",bg:"#eff6ff"},{v:selLogs.length,l:"總接觸",c:"#16a34a",bg:"#f0fdf4"}].map(s=>
+            e("div",{key:s.l,style:{textAlign:"center",background:s.bg,borderRadius:10,padding:"12px 16px",flex:1,minWidth:70}},
+              e("div",{style:{fontSize:26,fontWeight:700,color:s.c}},s.v),
+              e("div",{style:{fontSize:11,color:"var(--tl)"}},s.l)
+            )
+          )
+        ),
+        e("div",{className:"irow"},
+          [["📞 電話",sel.phone],["🏘️ 社區",sel.communityName||null],["📍 開發物件地址",sel.address],["🏠 戶籍地址",sel.address2||null],["🏡 類型",sel.propertyType],["💰 開價",sel.askingPrice?sel.askingPrice+"萬":null],["👤 承辦1",sel.memberId],["👤 承辦2",sel.memberId2||null],["📊 狀態",sel.status],["📅 首次接觸",sel.firstContact]].filter(([,v])=>v).map(([k,v])=>
+            e("div",{key:k,className:"iitem"},e("div",{className:"lbl"},k),e("div",null,v))
+          ),
+          sel.notes&&e("div",{style:{width:"100%"}},e("div",{className:"lbl"},"📝 備注"),e("div",{style:{color:"#4a5568",lineHeight:1.6}},sel.notes))
+        ),
+        e("div",{style:{marginTop:12}},
+          e("div",{className:"lbl"},"快速更新狀態"),
+          e("div",{style:{display:"flex",gap:6,flexWrap:"wrap",marginTop:4}},
+            DEV_ST.filter(s=>s!==sel.status).map(s=>e("button",{key:s,className:"btn bsm",style:{background:DEV_CLR[s]+"18",color:DEV_CLR[s],border:"1px solid "+DEV_CLR[s]+"44",fontSize:11},onClick:()=>{
+              if(s==="已簽回"&&!confirm("確定已成功簽回委託？"))return;
+              save({devLeads:leads.map(x=>x.id===sel.id?{...x,status:s}:x)});
+            }},"→ "+s))
+          )
+        ),
+        e("div",{style:{marginTop:10,paddingTop:10,borderTop:"1px solid #f0ece4"}},
+          e("div",{className:"lbl",style:{marginBottom:6}},"✨ 轉換"),
+          e("button",{className:"btn bsm",style:{background:"#eff6ff",color:"#1d4ed8",border:"1.5px solid #93c5fd",fontWeight:700},onClick:()=>{
+            if(!confirm("確定將「"+sel.ownerName+"」轉為正式屋主案件？\n轉換後可在「🏠 屋主」頁面管理。"))return;
+            const newSeller={
+              id:uid(),memberId:sel.memberId||user.name,createdAt:td(),
+              ownerName:sel.ownerName,phone:sel.phone||"",address:sel.address||"",
+              propertyType:sel.propertyType||"住宅",askingPrice:sel.askingPrice||"",
+              status:"委託中",contractType:"一般委託",reminderDays:7,
+              nextContact:addD(td(),7),notes:"（由待開發轉入）"+(sel.notes?" / "+sel.notes:""),
+              isInv:false
+            };
+            save({
+              sellers:[...(data.sellers||[]),newSeller],
+              devLeads:leads.map(x=>x.id===sel.id?{...x,status:"已簽回",convertedTo:newSeller.id}:x)
+            });
+            setView("list");setSelId(null);
+            alert("✅ 已成功轉為屋主案件！請至「🏠 屋主」頁面確認。");
+          }},"🏠 轉成屋主案件")
+        )
+      ),
+      e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}},
+        e("div",{style:{fontWeight:700,fontSize:14,color:"#7c3aed"}},"接觸記錄"),
+        e("button",{className:"btn bpv bsm",onClick:()=>setShowLog(true)},"＋ 新增記錄")
+      ),
+      selLogs.length===0&&e("div",{style:{color:"#c0bcb4",textAlign:"center",padding:24,fontSize:13}},"尚無接觸記錄，點右上角新增"),
+      selLogs.map(l=>{
+        const tc=l.type==="親自拜訪"?"#16a34a":l.type==="電話聯繫"?"#2563eb":l.type==="Line訊息"?"#06b6d4":"#9ca3af";
+        const ti=l.type==="親自拜訪"?"🚶":l.type==="電話聯繫"?"📞":l.type==="Line訊息"?"💬":"📝";
+        return e("div",{key:l.id,className:"rpc",style:{borderLeft:"3px solid "+tc}},
+          e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:5}},
+            e("div",{style:{display:"flex",gap:8,alignItems:"center"}},
+              e("span",null,ti),
+              e(Bdg,{label:l.type,bg:tc+"18",color:tc}),
+              e("span",{style:{fontSize:12,color:"var(--tl)"}},fmt(l.date)+(l.time?" "+l.time:""))
+            ),
+            e("button",{onClick:()=>{if(confirm("刪除此記錄？"))save({devLogs:logs.filter(x=>x.id!==l.id)});},style:{background:"none",border:"none",color:"var(--bd)",cursor:"pointer",fontSize:16}},"✕")
+          ),
+          l.ownerSaid&&e("div",{style:{marginTop:8,background:"#f8f7f4",borderRadius:8,padding:"8px 12px",fontSize:13,color:"#4a5568",lineHeight:1.6,borderLeft:"2px solid #c8973a"}},
+            e("div",{style:{fontSize:10,color:"var(--wn)",fontWeight:700,marginBottom:3}},"屋主說："),
+            l.ownerSaid
+          ),
+          l.notes&&e("div",{style:{fontSize:13,color:"var(--tl)",marginTop:6,lineHeight:1.5}},l.notes)
+        );
+      }),
+      showAdd&&e(DevLeadModal,{initial:editItem,ctx,onClose:()=>{setShowAdd(false);setEditItem(null);},onSave:d=>{save({devLeads:leads.map(x=>x.id===sel.id?{...x,...d}:x)});setShowAdd(false);setEditItem(null);}}),
+      showLog&&e(DevLogModal,{onClose:()=>setShowLog(false),onSave:d=>{save({devLogs:[...logs,{id:uid(),leadId:sel.id,memberId:user.name,...d}]});setShowLog(false);}})
+    );
+  }
+
+  return e("div",null,
+    e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12,flexWrap:"wrap",gap:8}},
+      e("div",null,
+        e("div",{style:{fontWeight:700,fontSize:15,color:"#7c3aed"}},"🎯 待開發追蹤"),
+        e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:2}},"尚未簽回的潛在委託屋主")
+      ),
+      e("button",{className:"btn bpv bsm",onClick:()=>{setEditItem(null);setShowAdd(true);}},"＋ 新增")
+    ),
+    e("div",{style:{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}},
+      e("input",{className:"sb",placeholder:"搜尋屋主/地址/電話...",value:search,onChange:ev=>setSearch(ev.target.value),style:{flex:1,minWidth:100}}),
+      e(MemberFilter,{ctx,value:filterMember,onChange:setFilterMember}),
+      e("select",{className:"inp",value:flt,onChange:ev=>setFlt(ev.target.value),style:{width:"auto",padding:"8px 10px"}},
+        e("option",{value:"active"},"進行中"),e("option",{value:"all"},"全部"),e("option",{value:"signed"},"已簽回"),e("option",{value:"rejected"},"婉拒")
+      )
+    ),
+    filtered.length===0&&e(Empty,{icon:"🎯",msg:"尚無待開發記錄"}),
+    filtered.map(l=>{
+      const lgs=logs.filter(x=>x.leadId===l.id);
+      const lastLog=lgs.sort((a,b)=>(b.date||"").localeCompare(a.date||""))[0];
+      const visits=lgs.filter(x=>x.type==="親自拜訪").length;
+      const calls=lgs.filter(x=>x.type==="電話聯繫").length;
+      return e("div",{key:l.id,className:"cc",onClick:()=>{setSelId(l.id);setView("detail");},style:{borderLeft:"3px solid "+(DEV_CLR[l.status]||"#7c3aed")}},
+        e("div",{style:{display:"flex",justifyContent:"space-between",gap:8}},
+          e("div",{style:{flex:1,minWidth:0}},
+            e("div",{style:{fontWeight:700,fontSize:14,marginBottom:2,display:"flex",gap:5,alignItems:"center",flexWrap:"wrap"}},
+              l.ownerName,e(Bdg,{label:l.status,bg:(DEV_CLR[l.status]||"#7c3aed")+"18",color:DEV_CLR[l.status]||"#7c3aed"})
+            ),
+            e("div",{style:{fontSize:12,color:"var(--tl)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},(l.communityName?l.communityName+" · ":"")+(l.address||"—"))
+          ),
+          isM&&l.memberId&&e("div",{style:{fontSize:11,color:"var(--tl)",flexShrink:0}},"👤 "+l.memberId+(l.memberId2?" & "+l.memberId2:""))
+        ),
+        e("div",{className:"dvd"}),
+        e("div",{style:{display:"flex",justifyContent:"space-between",fontSize:12,color:"var(--tl)",flexWrap:"wrap",gap:4}},
+          e("span",null,"📞 "+(l.phone||"-")+" · 🚶"+visits+"次 · ☎️"+calls+"次"),
+          e("span",null,lastLog?"最近："+fmt(lastLog.date):"尚未接觸")
+        ),
+        l.askingPrice&&e("div",{style:{fontSize:12,color:"var(--wn)",marginTop:4,fontWeight:600}},"開價 "+comm(l.askingPrice)+" 萬"),
+        l.listingUrl&&e("a",{href:l.listingUrl,target:"_blank",onClick:ev=>ev.stopPropagation(),style:{fontSize:12,color:"#2563eb",marginTop:3,display:"block",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},"🔗 "+l.listingUrl),
+        lastLog&&lastLog.ownerSaid&&e("div",{style:{fontSize:12,color:"var(--tm)",marginTop:5,fontStyle:"italic",padding:"5px 8px",background:"#f8f7f4",borderRadius:6}},"「"+(lastLog.ownerSaid.slice(0,50))+(lastLog.ownerSaid.length>50?"...":"")+"」")
+      );
+    }),
+    showAdd&&e(DevLeadModal,{initial:editItem,ctx,onClose:()=>{setShowAdd(false);setEditItem(null);},onSave:d=>{
+      if(editItem)save({devLeads:leads.map(x=>x.id===editItem.id?{...x,...d}:x)});
+      else{save({devLeads:[...leads,{id:uid(),memberId:user.name,status:"初步接觸",firstContact:td(),...d}]});ctx.logActivity(user.name,"新增待開發",d.ownerName);}
+      setShowAdd(false);setEditItem(null);
+    }})
+  );
+}
+
+function DevLeadModal({initial:l,ctx,onClose,onSave}){
+  const {allM,isM,user}=ctx;
+  const [f,setF]=useState({
+    ownerName:l?l.ownerName||"":"",phone:l?l.phone||"":"",
+    address:l?l.address||"":"",
+    address2:l?l.address2||"":"",
+    communityName:l?l.communityName||"":"",
+    propertyType:l?l.propertyType||"住宅":"住宅",
+    status:l?l.status||"初步接觸":"初步接觸",
+    askingPrice:l?l.askingPrice||"":"",listingUrl:l?l.listingUrl||"":"",
+    memberId:l?l.memberId||(isM?MGR:user.name):(isM?MGR:user.name),
+    memberId2:l?l.memberId2||"":"",
+    notes:l?l.notes||"":""
+  });
+  const set=(k,v)=>setF(x=>({...x,[k]:v}));
+  return e(Modal,{onClose},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"#7c3aed",marginBottom:18}},l?"編輯開發物件":"新增待開發物件"),
+    e(FRow,null,
+      e(FG2,null,
+        e(FItem,{label:"屋主名稱 / 識別名稱"},e(Inp,{value:f.ownerName,onChange:ev=>set("ownerName",ev.target.value),placeholder:"可填暱稱或路名"})),
+        e(FItem,{label:"聯絡電話"},e(Inp,{value:f.phone,onChange:ev=>set("phone",ev.target.value),type:"tel"}))
+      ),
+      e(FItem,{label:"社區名稱（可選填）"},e(Inp,{value:f.communityName||"",onChange:ev=>set("communityName",ev.target.value),placeholder:"例：富邦天空樹、帝寶..."})),
+      e(FItem,{label:"開發物件地址"},e(Inp,{value:f.address,onChange:ev=>set("address",ev.target.value),placeholder:"請輸入完整地址"})),
+      e(FItem,{label:"戶籍地址（可選填）"},e(Inp,{value:f.address2||"",onChange:ev=>set("address2",ev.target.value),placeholder:"與物件地址不同時填寫"})),
+      e(FG2,null,
+        e(FItem,{label:"物件類型"},e(Sel,{value:f.propertyType,onChange:ev=>set("propertyType",ev.target.value),options:PROP_TYPES})),
+        e(FItem,{label:"目前狀態"},e(Sel,{value:f.status,onChange:ev=>set("status",ev.target.value),options:DEV_ST}))
+      ),
+      e(FG2,null,
+        e(FItem,{label:"開價（萬）"},e(Inp,{value:f.askingPrice,onChange:ev=>set("askingPrice",ev.target.value),type:"number",placeholder:"開價（萬）"})),
+        e(FItem,{label:"踩線連結（591/房仲網站）"},e(Inp,{value:f.listingUrl,onChange:ev=>set("listingUrl",ev.target.value),placeholder:"https://..."}))
+      ),
+      e(FG2,null,
+        e(FItem,{label:isM?"指派承辦組員 1":"承辦人（我）"},
+          isM?e(Sel,{value:f.memberId,onChange:ev=>set("memberId",ev.target.value),options:allM.map(m=>({v:m.name,l:(m.avatar||"👤")+" "+m.name}))}):e("div",{style:{padding:"9px 13px",background:"#f8f7f4",borderRadius:8,fontSize:13,color:"var(--tm)"}},(user.avatar||"👤")+" "+user.name)
+        ),
+        e(FItem,{label:"共同開發（組員 2）"},
+          e("select",{className:"sel",value:f.memberId2||"",onChange:ev=>set("memberId2",ev.target.value)},
+            e("option",{value:""},"無"),
+            ...allM.filter(m=>m.name!==f.memberId).map(m=>e("option",{key:m.name,value:m.name},(m.avatar||"👤")+" "+m.name))
+          )
+        )
+      ),
+      e(FItem,{label:"屋主背景 / 物件狀況備注"},e(Ta,{value:f.notes,onChange:ev=>set("notes",ev.target.value),placeholder:"例：屋主王先生，透天，鄰居說有換屋打算..."}))
+    ),
+    e(FBtns,{onClose,onSave:()=>{if(!f.ownerName)return alert("請填屋主名稱");onSave(f);}})
+  );
+}
+
+function DevLogModal({onClose,onSave}){
+  const [type,setType]=useState("電話聯繫");
+  const [date,setDate]=useState(td());
+  const [time,setTime]=useState(new Date().toTimeString().slice(0,5));
+  const [ownerSaid,setOwnerSaid]=useState("");
+  const [notes,setNotes]=useState("");
+  return e(Modal,{onClose,maxWidth:460},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"#7c3aed",marginBottom:18}},"新增接觸記錄"),
+    e(FRow,null,
+      e(FItem,{label:"接觸方式"},
+        e("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginTop:4}},
+          LOG_TYPES.map(t=>e("button",{key:t,className:"btn bsm",style:{background:type===t?"#7c3aed":"transparent",color:type===t?"#fff":"#7c3aed",border:"1.5px solid #7c3aed55",justifyContent:"center",fontSize:13},onClick:()=>setType(t)},(type===t?"✓ ":"")+t))
+        )
+      ),
+      e(FG2,null,
+        e(FItem,{label:"日期"},e(Inp,{value:date,onChange:ev=>setDate(ev.target.value),type:"date"})),
+        e(FItem,{label:"時間"},e(Inp,{value:time,onChange:ev=>setTime(ev.target.value),type:"time"}))
+      ),
+      e(FItem,{label:"屋主說了什麼？（重點摘要）"},e(Ta,{value:ownerSaid,onChange:ev=>setOwnerSaid(ev.target.value),placeholder:"例：說在考慮中，要跟老婆商量...\n明確拒絕，說不打算出售...",style:{minHeight:90}})),
+      e(FItem,{label:"其他備注（下次跟進方向等）"},e(Ta,{value:notes,onChange:ev=>setNotes(ev.target.value),placeholder:"例：下次帶市場行情資料拜訪...",style:{minHeight:60}}))
+    ),
+    e("div",{style:{display:"flex",gap:8,marginTop:18,justifyContent:"flex-end"}},
+      e("button",{className:"btn bo",onClick:onClose},"取消"),
+      e("button",{className:"btn bpv",onClick:()=>onSave({type,date,time,ownerSaid,notes})},"儲存")
+    )
+  );
+}
+
+// ── Sellers Module
+function SellersModule({ctx}){
+  const {isM,data,user,save,pend}=ctx;
+  const [view,setView]=useState("list");
+  const [sid,setSid]=useState(null);
+  const [stab,setStab]=useState("cases");
+  const [search,setSearch]=useState("");
+  const [flt,setFlt]=useState("all");
+  const [filterMember,setFilterMember]=useState("");
+  const [showAdd,setShowAdd]=useState(false);
+  const [editS,setEditS]=useState(null);
+  const [rej,setRej]=useState(null);
+  const sellers=data.sellers||[];
+  const reports=data.reports||[];
+  const myS=isM?(filterMember?sellers.filter(s=>s.memberId===filterMember):sellers):sellers.filter(s=>s.memberId===user.name);
+  const sel=sellers.find(s=>s.id===sid);
+
+  function approve(id){
+    const r=reports.find(x=>x.id===id);if(!r)return;
+    let s2=sellers;
+    if(r.nextContact)s2=sellers.map(s=>s.id===r.caseId?{...s,nextContact:r.nextContact}:s);
+    save({reports:reports.map(x=>x.id===id?{...x,status:"approved",approvedAt:td()}:x),sellers:s2});
+  }
+  function reject(id,reason){save({reports:reports.map(x=>x.id===id?{...x,status:"rejected",rejectReason:reason}:x)});}
+
+  if(view==="detail"&&sel)return e(SellerDetail,{sel,ctx,onBack:()=>{setView("list");setSid(null);},onApprove:approve,onReject:id=>setRej(id),extraModal:rej&&e(RejectModal,{onClose:()=>setRej(null),onSubmit:r=>{reject(rej,r);setRej(null);}})});
+
+  const list=myS.filter(s=>{
+    if(flt==="inv"&&!s.isInv)return false;
+    if(flt==="act"&&(s.isInv||s.status==="已結案"))return false;
+    if(flt==="ex"&&s.contractType!=="專任委託")return false;
+    if(search&&![(s.ownerName||""),(s.address||""),(s.phone||"")].some(x=>x.includes(search)))return false;
+    return true;
+  });
+  const sorted=[...list].sort((a,b)=>{const da=a.isInv?9999:(dTo(a.nextContact)||0)===null?9998:dTo(a.nextContact)||9998,db=b.isInv?9999:(dTo(b.nextContact)||0)===null?9998:dTo(b.nextContact)||9998;return da-db;});
+
+  return e("div",null,
+    isM&&e("div",{className:"tnav",style:{marginBottom:13}},
+      [["cases","所有案件"],["pend","待審批"+(pend.length>0?" ("+pend.length+")":"")],["allr","所有回報"],["audit","巡檢"]].map(([t,l])=>e("button",{key:t,className:"tbtn"+(stab===t?" on":""),onClick:()=>setStab(t)},l))
+    ),
+
+    (stab==="cases"||!isM)&&e("div",null,
+      e("div",{style:{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}},
+        e("input",{className:"sb",placeholder:"搜尋屋主/地址/電話...",value:search,onChange:ev=>setSearch(ev.target.value),style:{flex:1,minWidth:100}}),
+        e(MemberFilter,{ctx,value:filterMember,onChange:setFilterMember}),
+        e("select",{className:"inp",value:flt,onChange:ev=>setFlt(ev.target.value),style:{width:"auto",padding:"8px 10px"}},
+          e("option",{value:"all"},"全部"),e("option",{value:"act"},"進行中"),e("option",{value:"inv"},"投資客"),e("option",{value:"ex"},"專任")
+        ),
+        e("button",{className:"btn bp bsm",onClick:()=>{setEditS(null);setShowAdd(true);}},"＋ 新增")
+      ),
+      sorted.length===0&&e(Empty,{icon:"🏠",msg:"尚無案件"}),
+      sorted.map(s=>e(SellerCard,{key:s.id,s,reports,isM,onClick:()=>{setSid(s.id);setView("detail");}}))
+    ),
+
+    isM&&stab==="pend"&&e("div",null,
+      pend.length===0&&e(Empty,{icon:"✅",msg:"沒有待審批"}),
+      pend.map(r=>{
+        const s=sellers.find(x=>x.id===r.caseId);
+        return e("div",{key:r.id,style:{background:"#fff",border:"1px solid var(--bd)",borderLeft:"3px solid #d97706",borderRadius:12,padding:"14px 16px",marginBottom:10}},
+          e("div",{style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}},
+            e("div",null,e("div",{style:{fontWeight:700,color:"var(--nv)"}},(s?s.ownerName:"?")+" · "+(s?s.address||"":"")),e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:2}},"組員："+r.memberId+" · "+fmt(r.date))),
+            e("div",{style:{display:"flex",gap:6}},e("button",{className:"btn bs bsm",onClick:()=>approve(r.id)},"✔ 通過"),e("button",{className:"btn be bsm",onClick:()=>setRej(r.id)},"✘ 退回"))
+          ),
+          e("div",{className:"dvd"}),e("div",{style:{fontSize:13,lineHeight:1.7,color:"#4a5568"}},r.content),
+          r.nextContact&&e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:5}},"下次回報："+fmt(r.nextContact))
+        );
+      })
+    ),
+
+    isM&&stab==="allr"&&e("div",null,
+      reports.length===0&&e(Empty,{icon:"📋",msg:"尚無回報"}),
+      [...reports].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(r=>{
+        const s=sellers.find(x=>x.id===r.caseId);
+        const sc=r.status==="approved"?{c:"var(--ok)",l:"✔ 通過"}:r.status==="rejected"?{c:"var(--er)",l:"✘ 退回"}:{c:"var(--wn)",l:"⏳ 待審"};
+        return e("div",{key:r.id,className:"rpc"},
+          e("div",{style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:5}},
+            e("div",{style:{fontWeight:600,fontSize:13,color:"var(--nv)"}},(s?s.ownerName:"?")+" · "+r.memberId),
+            e(Bdg,{label:sc.l,bg:sc.c+"18",color:sc.c})
+          ),
+          e("div",{style:{fontSize:11,color:"var(--tl)",margin:"3px 0 6px"}},fmt(r.date)),
+          e("div",{style:{fontSize:13,color:"#4a5568",lineHeight:1.6}},r.content),
+          r.rejectReason&&e("div",{style:{fontSize:12,color:"var(--er)",marginTop:5}},"退回："+r.rejectReason)
+        );
+      })
+    ),
+
+    isM&&stab==="audit"&&e("div",null,
+      e("div",{style:{fontSize:12,color:"var(--tl)",marginBottom:10}},"自動掃描全店進行中案件，列出資料不完整項目"),
+      sellers.filter(s=>s.status!=="已結案"&&audit(s).length>0).length===0&&e(Empty,{icon:"✅",msg:"所有案件資料完整！"}),
+      sellers.filter(s=>s.status!=="已結案"&&audit(s).length>0).map(s=>e("div",{key:s.id,className:"ay",style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:6}},
+        e("span",null,e("b",null,s.ownerName),s.memberId?" ("+s.memberId+")":""),
+        e("div",null,audit(s).map(i=>e(Chip,{key:i,label:i,bg:"#fef3c7",color:"#92400e"})))
+      ))
+    ),
+
+    showAdd&&e(SellerModal,{initial:editS,ctx,onClose:()=>{setShowAdd(false);setEditS(null);},onSave:d=>{
+      if(editS)save({sellers:sellers.map(s=>s.id===editS.id?{...s,...d}:s)});
+      else{const ns={id:uid(),memberId:user.name,createdAt:td(),...d};save({sellers:[...sellers,ns]});if(ctx.logActivity)ctx.logActivity(user.name,"新增屋主",d.ownerName);}
+      setShowAdd(false);setEditS(null);
+    }}),
+    rej&&e(RejectModal,{onClose:()=>setRej(null),onSubmit:r=>{reject(rej,r);setRej(null);}})
+  );
+}
+
+function SellerCard({s,reports,isM,onClick}){
+  const d=dTo(s.nextContact);
+  const od=!s.isInv&&d!==null&&d<0&&s.status!=="已結案";
+  const sn=!s.isInv&&d!==null&&d>=0&&d<=1&&s.status!=="已結案";
+  const pen=reports.filter(r=>r.caseId===s.id&&r.status==="pending").length;
+  const audn=audit(s).length;
+  const lc=od?"#dc2626":sn?"#d97706":(STT[s.status]||"var(--bd)");
+  return e("div",{className:"cc",onClick,style:{borderLeft:"3px solid "+lc}},
+    e("div",{style:{display:"flex",justifyContent:"space-between",gap:8}},
+      e("div",{style:{flex:1,minWidth:0}},
+        e("div",{style:{fontWeight:700,fontSize:14,marginBottom:2,display:"flex",gap:5,flexWrap:"wrap",alignItems:"center"}},
+          s.ownerName,
+          s.isInv&&e(Chip,{label:"投資客",bg:"#f5f3ff",color:"#7c3aed"}),
+          s.contractType==="專任委託"&&e(Chip,{label:"專任",bg:"var(--gl)",color:"var(--wn)"}),
+          audn>0&&e(Chip,{label:"待補 "+audn,bg:"#fef3c7",color:"#92400e"})
+        ),
+        e("div",{style:{fontSize:12,color:"var(--tl)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},(s.communityName?s.communityName+" · ":"")+(s.caseName?s.caseName+" · ":"")+(s.address||"—"))
+      ),
+      e("div",{style:{display:"flex",gap:4,flexWrap:"wrap",justifyContent:"flex-end",flexShrink:0}},
+        pen>0&&e(Bdg,{label:"待審 "+pen,bg:"#d977061a",color:"#d97706"}),
+        e(Bdg,{label:s.status,bg:(STT[s.status]||"#9ca3af")+"1a",color:STT[s.status]||"#9ca3af"})
+      )
+    ),
+    e("div",{className:"dvd"}),
+    e("div",{style:{display:"flex",justifyContent:"space-between",fontSize:12,color:"var(--tl)",flexWrap:"wrap",gap:4}},
+      e("span",null,"📞 "+(s.phone||"-")+(isM&&s.memberId?" ／ "+s.memberId:"")),
+      e("span",{style:{color:od?"var(--er)":sn?"var(--wn)":"var(--tl)"}},s.isInv?"投資客·低頻":d===null?"未設回報":od?"⚠️ 逾期"+Math.abs(d)+"天":d===0?"📅 今天":d<=1?"📅 明天":d+"天後")
+    ),
+    s.askingPrice&&e("div",{style:{marginTop:5,fontSize:12,color:"var(--wn)"}},
+      "開價：",e("b",null,comm(s.askingPrice)),"萬",s.floorPrice&&e("span",{style:{color:"var(--er)"}}," · 底："+comm(s.floorPrice)+"萬")
+    )
+  );
+}
+
+function SellerDetail({sel:s,ctx,onBack,onApprove,onReject,extraModal}){
+  const {isM,user,data,save}=ctx;
+  const [showEdit,setShowEdit]=useState(false);
+  const [showRpt,setShowRpt]=useState(false);
+  const [showPH,setShowPH]=useState(false);
+  const [showSold,setShowSold]=useState(false);
+  const sellers=data.sellers||[];
+  const reports=data.reports||[];
+  const rpts=reports.filter(r=>r.caseId===s.id).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  const phist=s.priceHistory||[];
+  const d=dTo(s.nextContact);
+  const od=!s.isInv&&d!==null&&d<0&&s.status!=="已結案";
+  const canEdit=isM||s.memberId===user.name;
+  const auIss=audit(s);
+
+  return e("div",null,
+    e("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:14,flexWrap:"wrap"}},
+      e("button",{className:"btn bo bsm",onClick:onBack},"← 返回"),
+      e("div",{style:{flex:1,fontWeight:700,fontSize:15,color:"var(--nv)"}},s.ownerName),
+      canEdit&&e("button",{className:"btn bo bsm",onClick:()=>setShowEdit(true)},"編輯"),
+      canEdit&&s.status!=="已結案"&&e("button",{className:"btn bs bsm",onClick:()=>setShowSold(true)},"🏷 售出"),
+      canEdit&&e("button",{className:"btn be bsm",onClick:()=>{if(confirm("確定刪除？")){save({sellers:sellers.filter(x=>x.id!==s.id),reports:reports.filter(x=>x.caseId!==s.id)});onBack();}}},"刪除")
+    ),
+    auIss.length>0&&e("div",{className:"ay",style:{marginBottom:10}},"🔍 ",e("b",null,"巡檢："),auIss.map(x=>e(Chip,{key:x,label:x,bg:"#fef3c7",color:"#92400e"}))),
+    s.temperament&&e("div",{className:"ar",style:{marginBottom:10}},"😤 ",e("b",null,"屋主脾氣："),s.temperament),
+    s.status==="已結案"&&s.soldDate&&e("div",{style:{background:"#f0fdf4",border:"1px solid #86efac",borderRadius:10,padding:"12px 16px",marginBottom:10}},
+      e("div",{style:{fontWeight:700,color:"var(--ok)",fontSize:14,marginBottom:6}},"✅ 已售出 · "+fmt(s.soldDate)),
+      e("div",{style:{fontSize:13,display:"flex",gap:16,flexWrap:"wrap"}},
+        e("span",null,"類型："+(s.saleType||"—")),
+        s.soldPrice?e("span",{style:{fontWeight:700,color:"var(--nv)"}},"成交價："+comm(s.soldPrice)+" 萬"):e("span",{style:{color:"var(--tl)"}},"成交價：未填寫"),
+        s.soldNote&&e("span",{style:{color:"var(--tl)"}},s.soldNote)
+      )
+    ),
+    od&&e("div",{className:"ar",style:{marginBottom:10}},"⚠️ 回報逾期 "+Math.abs(d)+" 天！請盡快聯絡。"),
+
+    e("div",{className:"card",style:{marginBottom:12}},
+      e("div",{className:"irow"},
+        [["🏘️ 社區",s.communityName||null],["📋 案名",s.caseName||null],["📞 所有權人電話",s.phone],["👤 聯絡人",s.contactName||(s.contactRelation?"("+s.contactRelation+")":null)],["📞 聯絡人電話",s.contactPhone||null],["🏡 物件類型",s.propertyType],["📄 委託",s.contractType],["👤 組員",s.memberId],["📊 狀態",s.status],["🔔 回報",s.isInv?"低頻":s.reminderDays?"每"+s.reminderDays+"天":null],["📅 下次",s.nextContact?fmt(s.nextContact):null]].filter(([,v])=>v).map(([k,v])=>e("div",{key:k,className:"iitem"},e("div",{className:"lbl"},k),e("div",null,v))),
+        s.notes&&e("div",{style:{width:"100%"}},e("div",{className:"lbl"},"📝 備註"),e("div",{style:{color:"#4a5568",lineHeight:1.6}},s.notes))
+      ),
+      (s.askingPrice||s.floorPrice)&&e("div",{style:{marginTop:12,display:"flex",gap:10,flexWrap:"wrap"}},
+        s.askingPrice&&e("div",{style:{background:"var(--gl)",border:"1px solid #c8973a44",borderRadius:8,padding:"8px 13px"}},e("div",{className:"lbl",style:{marginBottom:2}},"🏷 開價"),e("div",{style:{fontWeight:700,color:"var(--wn)",fontSize:16}},comm(s.askingPrice)+" 萬")),
+        s.floorPrice&&e("div",{style:{background:"#fff0f0",border:"1px solid #ffb3b3",borderRadius:8,padding:"8px 13px"}},e("div",{className:"lbl",style:{marginBottom:2}},"🔒 底價（保密）"),e("div",{style:{fontWeight:700,color:"var(--er)",fontSize:16}},comm(s.floorPrice)+" 萬"))
+      ),
+      s.keyInfo&&e("div",{style:{background:"#f0f9ff",border:"1px solid #bae6fd",borderRadius:8,padding:"10px 13px",marginTop:12,color:"#0369a1"}},
+        "🔑 ",e("b",null,"鑰匙說明："),s.keyInfo
+      ),
+      (s.url591||s.urlReels||s.urlYt||s.hasVideo||s.has360)&&e("div",{style:{marginTop:12,display:"flex",gap:8,flexWrap:"wrap"}},
+        s.url591&&e("a",{href:s.url591,target:"_blank",className:"chip",style:{background:"#fff0f0",color:"#e03e3e",textDecoration:"none"}},"🔗 591"),
+        s.urlReels&&e("a",{href:s.urlReels,target:"_blank",className:"chip",style:{background:"#fdf4ff",color:"#9333ea",textDecoration:"none"}},"📱 短影音"),
+        s.urlYt&&e("a",{href:s.urlYt,target:"_blank",className:"chip",style:{background:"#fff1f1",color:"#cc0000",textDecoration:"none"}},"▶ YouTube"),
+        s.hasVideo&&e("span",{className:"chip",style:{background:"#fff7ed",color:"#c2410c"}},"🎬 有影片"),
+        s.has360&&e("span",{className:"chip",style:{background:"#f0fdf4",color:"#166534"}},"🔮 360實境")
+      )
+    ),
+
+    phist.length>0&&e("div",{className:"card",style:{marginBottom:12}},
+      e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}},
+        e("div",{style:{fontWeight:700,fontSize:13,color:"var(--nv)"}},"📉 開價歷史"),
+        canEdit&&e("button",{className:"btn bg bsm",onClick:()=>setShowPH(true)},"＋ 更新")
+      ),
+      [...phist].reverse().map((p,i)=>e("div",{key:p.id,style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:6,padding:"7px 0",borderBottom:i<phist.length-1?"1px solid #f0ece4":"none",fontSize:13}},
+        e("span",{style:{color:"var(--tl)"}},fmt(p.date)),
+        e("span",null,"開 ",e("b",{style:{color:"var(--wn)"}},comm(p.askingPrice)),"萬",p.floorPrice&&e("span",{style:{color:"var(--er)"}}," · 底 "+comm(p.floorPrice)+"萬")),
+        p.note&&e("span",{style:{fontSize:11,color:"var(--tl)"}},p.note)
+      ))
+    ),
+
+    e(SellerNegoSection,{seller:s,ctx}),
+    e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}},
+      e("div",{style:{fontWeight:700,fontSize:14,color:"var(--nv)"}},"回報記錄"),
+      e("div",{style:{display:"flex",gap:6}},
+        canEdit&&!phist.length&&e("button",{className:"btn bg bsm",onClick:()=>setShowPH(true)},"＋ 記錄開價"),
+        !isM&&e("button",{className:"btn bp bsm",onClick:()=>setShowRpt(true)},"＋ 新增")
+      )
+    ),
+    rpts.length===0&&e("div",{style:{color:"#c0bcb4",textAlign:"center",padding:24,fontSize:13}},"尚無回報記錄"),
+    rpts.map(r=>{
+      const ip=r.status==="pending",ia=r.status==="approved";
+      const bc=ip?"#d97706":ia?"#1a6b47":"#b02828";
+      return e("div",{key:r.id,className:"rpc",style:{borderLeft:"3px solid "+bc}},
+        e("div",{style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:5}},
+          e("div",{style:{fontSize:12,color:"var(--tl)"}},"📅 "+fmt(r.date)+" · "+r.memberId),
+          e("div",{style:{display:"flex",gap:5,alignItems:"center"}},
+            e(Bdg,{label:ip?"⏳ 待審":ia?"✔ 通過":"✘ 退回",bg:bc+"18",color:bc}),
+            isM&&ip&&e("button",{className:"btn bs bsm",style:{padding:"2px 8px",fontSize:11},onClick:()=>onApprove(r.id)},"通過"),
+            isM&&ip&&e("button",{className:"btn be bsm",style:{padding:"2px 8px",fontSize:11},onClick:()=>onReject(r.id)},"退回"),
+            isM&&e("button",{onClick:()=>{if(confirm("刪除？"))save({reports:reports.filter(x=>x.id!==r.id)});},style:{background:"none",border:"none",color:"var(--bd)",cursor:"pointer",fontSize:16,padding:"0 2px"}},"✕")
+          )
+        ),
+        e("div",{className:"dvd"}),
+        e("div",{style:{fontSize:13,lineHeight:1.7,color:"#4a5568"}},r.content),
+        r.nextContact&&e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:5}},"下次回報："+fmt(r.nextContact)),
+        r.rejectReason&&e("div",{style:{fontSize:12,color:"var(--er)",marginTop:5}},"退回原因："+r.rejectReason)
+      );
+    }),
+
+    showEdit&&e(SellerModal,{initial:s,ctx,onClose:()=>setShowEdit(false),onSave:d=>{save({sellers:sellers.map(x=>x.id===s.id?{...x,...d}:x)});setShowEdit(false);}}),
+    showRpt&&e(ReportModal,{case_:s,onClose:()=>setShowRpt(false),onSave:d=>{save({reports:[...reports,{id:uid(),caseId:s.id,memberId:user.name,status:"pending",...d}]});ctx.logActivity(user.name,"新增回報",s.ownerName);setShowRpt(false);}}),
+    showPH&&e(PriceHistoryModal,{seller:s,onClose:()=>setShowPH(false),onSave:entry=>{const ph=[...(s.priceHistory||[]),{...entry,id:uid()}];save({sellers:sellers.map(x=>x.id===s.id?{...x,priceHistory:ph,askingPrice:entry.askingPrice,floorPrice:entry.floorPrice}:x)});setShowPH(false);}}),
+    showSold&&e(SoldModal,{seller:s,onClose:()=>setShowSold(false),onSave:d=>{const updated={...s,status:"已結案",soldDate:d.soldDate,soldPrice:d.soldPrice,saleType:d.saleType,soldNote:d.soldNote};save({sellers:sellers.map(x=>x.id===s.id?updated:x),transactions:[...(data.transactions||[]),{id:uid(),sellerId:s.id,memberId:s.memberId,date:d.soldDate,price:d.soldPrice,saleType:d.saleType,notes:d.soldNote,devId:s.memberId}]});setShowSold(false);onBack();}}),
+    extraModal
+  );
+}
+
+// ── Buyers Module (simplified but complete)
+function BuyersModule({ctx}){
+  const {data,save,user,isM,allM,myB}=ctx;
+  const [view,setView]=useState("list");
+  const [bid,setBid]=useState(null);
+  const [showAdd,setShowAdd]=useState(false);
+  const [editB,setEditB]=useState(null);
+  const [showSh,setShowSh]=useState(false);
+  const [search,setSearch]=useState("");
+  const [filterMember,setFilterMember]=useState("");
+  const buyers=data.buyers||[];
+  const showings=data.showings||[];
+  const sellers=data.sellers||[];
+  const b=buyers.find(x=>x.id===bid);
+  const bsh=showings.filter(x=>x.buyerId===bid).sort((a,c)=>(c.date||"").localeCompare(a.date||""));
+  const matches=b?sellers.filter(s=>s.status!=="已結案"&&s.status!=="簽約完成"&&(!b.areas||b.areas.split(/[、,，\s]+/).some(a=>a.trim()&&(s.address||"").includes(a.trim())))).slice(0,5):[];
+
+  if(view==="detail"&&b)return e("div",null,
+    e("div",{style:{display:"flex",alignItems:"center",gap:8,marginBottom:14,flexWrap:"wrap"}},
+      e("button",{className:"btn bo bsm",onClick:()=>{setView("list");setBid(null);}},"← 返回"),
+      e("div",{style:{flex:1,fontWeight:700,fontSize:15,color:"var(--nv)"}},b.name),
+      e("button",{className:"btn bo bsm",onClick:()=>{setEditB(b);setShowAdd(true);}},"編輯"),
+      e("button",{className:"btn be bsm",onClick:()=>{if(confirm("確定刪除？")){save({buyers:buyers.filter(x=>x.id!==b.id),showings:showings.filter(x=>x.buyerId!==b.id)});setView("list");}}},"刪除")
+    ),
+    e("div",{className:"card",style:{marginBottom:12}},
+      e("div",{className:"irow"},
+        [["📞 電話",b.phone],["💬 Line",b.line],["🏷️ 身份",b.identity],["🚗 車位",b.parking],["🏠 偏好類型",(b.propTypes||[]).join("、")||null],["⬆️ 偏好樓層",(b.floorPref||[]).join("、")||null],["⛔ 忌諱樓層",(b.tabooFloors||[]).join("、")||null],["🚫 不喜歡建商",b.badDeveloper||null],["💰 預算上限",b.budgetMax||null],["📍 偏好區域",b.areas],["👤 組員",b.memberId]].filter(([,v])=>v).map(([k,v])=>e("div",{key:k,className:"iitem"},e("div",{className:"lbl"},k),e("div",null,v))),
+        b.notes&&e("div",{style:{width:"100%"}},e("div",{className:"lbl"},"📝 備註"),e("div",{style:{color:"#4a5568",lineHeight:1.6}},b.notes))
+      )
+    ),
+    matches.length>0&&e("div",{className:"card",style:{marginBottom:12}},
+      e("div",{style:{fontWeight:700,fontSize:13,color:"var(--nv)",marginBottom:8}},"🔗 符合條件物件（"+matches.length+"件）"),
+      matches.map(s=>e("div",{key:s.id,style:{padding:"8px 0",borderBottom:"1px solid #f0ece4",fontSize:13}},e("b",null,s.ownerName)," · "+(s.address||"—"),s.askingPrice&&e("span",{style:{color:"var(--wn)"}}," · "+comm(s.askingPrice)+"萬"),e(Bdg,{label:s.status,bg:(STT[s.status]||"#9ca3af")+"1a",color:STT[s.status]||"#9ca3af",style:{marginLeft:5}})))
+    ),
+    e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}},
+      e("div",{style:{fontWeight:700,fontSize:14,color:"var(--nv)"}},"帶看記錄"),
+      e("button",{className:"btn bp bsm",onClick:()=>setShowSh(true)},"＋ 新增")
+    ),
+    bsh.length===0&&e("div",{style:{color:"#c0bcb4",textAlign:"center",padding:24,fontSize:13}},"尚無帶看記錄"),
+    bsh.map(sh=>{
+      const rc=sh.reaction==="非常有興趣"?"#16a34a":sh.reaction==="有興趣"?"#2563eb":sh.reaction==="沒興趣"?"#9ca3af":"#d97706";
+      return e("div",{key:sh.id,className:"rpc",style:{borderLeft:"3px solid "+rc}},
+        e("div",{style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:5}},
+          e("div",{style:{fontSize:12,color:"var(--tl)"}},"📅 "+fmt(sh.date)+(sh.time?" "+sh.time:"")),
+          e("div",{style:{display:"flex",gap:5,alignItems:"center"}},
+            e(Bdg,{label:sh.reaction||"-",bg:rc+"18",color:rc}),
+            e("button",{onClick:()=>{if(confirm("刪除？"))save({showings:showings.filter(x=>x.id!==sh.id)});},style:{background:"none",border:"none",color:"var(--bd)",cursor:"pointer",fontSize:16}},"✕")
+          )
+        ),
+        sh.property&&e("div",{style:{fontSize:13,fontWeight:600,color:"var(--nv)",margin:"7px 0 3px"}},"🏠 "+sh.property),
+        sh.notes&&e("div",{style:{fontSize:13,color:"#4a5568",lineHeight:1.6}},sh.notes)
+      );
+    }),
+    showAdd&&e(BuyerModal,{initial:editB,ctx,onClose:()=>{setShowAdd(false);setEditB(null);},onSave:d=>{save({buyers:buyers.map(x=>x.id===editB.id?{...x,...d}:x)});setShowAdd(false);setEditB(null);}}),
+    showSh&&e(ShowingModal,{onClose:()=>setShowSh(false),onSave:d=>{save({showings:[...showings,{id:uid(),buyerId:b.id,...d}]});setShowSh(false);}}),
+    e(BuyerNegoSection,{buyer:b,ctx})
+  );
+
+  const list=(isM?(filterMember?buyers.filter(b=>b.memberId===filterMember):buyers):myB).filter(b=>!search||[(b.name||""),(b.phone||"")].some(x=>x.includes(search)));
+  return e("div",null,
+    e("div",{style:{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}},
+      e("input",{className:"sb",placeholder:"搜尋買方/電話...",value:search,onChange:ev=>setSearch(ev.target.value),style:{flex:1,minWidth:100}}),
+      e(MemberFilter,{ctx,value:filterMember,onChange:setFilterMember}),
+      e("button",{className:"btn bp bsm",onClick:()=>{setEditB(null);setShowAdd(true);}},"＋ 新增")
+    ),
+    list.length===0&&e(Empty,{icon:"👥",msg:"尚無買方"}),
+    list.map(b=>{
+      const ls=showings.filter(s=>s.buyerId===b.id).sort((a,c)=>(c.date||"").localeCompare(a.date||""))[0];
+      return e("div",{key:b.id,className:"cc",onClick:()=>{setBid(b.id);setView("detail");}},
+        e("div",{style:{display:"flex",justifyContent:"space-between",gap:8}},
+          e("div",{style:{flex:1,minWidth:0}},
+            e("div",{style:{fontWeight:700,fontSize:14,display:"flex",gap:5,flexWrap:"wrap",alignItems:"center"}},b.name,b.identity&&e(Chip,{label:b.identity,bg:"#eff6ff",color:"#2563eb"})),
+            e("div",{style:{fontSize:12,color:"var(--tl)"}},"📞 "+(b.phone||"-")+(b.line?" · Line："+b.line:""))
+          ),
+          e("div",{style:{textAlign:"right",fontSize:12,color:"var(--tl)",flexShrink:0}},
+            (b.budgetMin||b.budgetMax)&&e("div",null,"💰 "+(b.budgetMin||"—")+"起"),
+            isM&&b.memberId&&e("div",{style:{marginTop:2}},"👤 "+b.memberId)
+          )
+        ),
+        e("div",{className:"dvd"}),
+        e("div",{style:{display:"flex",justifyContent:"space-between",fontSize:12,color:"var(--tl)",flexWrap:"wrap",gap:4}},
+          e("span",null,"📍 "+(b.areas||"未設區域")+" · 🚗 "+(b.parking||"-")),
+          e("span",null,ls?"最近帶看："+fmt(ls.date):"尚無帶看")
+        )
+      );
+    }),
+    showAdd&&e(BuyerModal,{initial:editB,ctx,onClose:()=>{setShowAdd(false);setEditB(null);},onSave:d=>{
+      if(editB)save({buyers:buyers.map(b=>b.id===editB.id?{...b,...d}:b)});
+      else{save({buyers:[...buyers,{id:uid(),memberId:user.name,createdAt:td(),...d}]});ctx.logActivity(user.name,"新增買方",d.name);}
+      setShowAdd(false);setEditB(null);
+    }})
+  );
+}
+
+// ── Buyer Nego Section (買方斡旋 in buyer detail)
+function BuyerNegoSection({buyer:b,ctx}){
+  const {data,save,user,isM}=ctx;
+  const [showAdd,setShowAdd]=useState(false);
+  const negotiations=data.negotiations||[];
+  const buyerNegos=negotiations.filter(n=>n.buyerId===b.id)
+    .sort((a,x)=>(x.date||"").localeCompare(a.date||""));
+  const sellers=data.sellers||[];
+
+  return e("div",{style:{marginTop:16}},
+    e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}},
+      e("div",{style:{fontWeight:700,fontSize:14,color:"var(--nv)"}},"🤝 出斡旋記錄（"+buyerNegos.length+"件）"),
+      e("button",{className:"btn bsm",style:{background:"#fff7ed",color:"#c2410c",border:"1px solid #fed7aa"},onClick:()=>setShowAdd(true)},"＋ 新增斡旋")
+    ),
+    buyerNegos.length===0&&e("div",{style:{color:"#c0bcb4",textAlign:"center",padding:"16px 0",fontSize:13}},"尚無出斡旋記錄"),
+    buyerNegos.map(n=>{
+      const seller=sellers.find(s=>s.id===n.sellerId);
+      const diff=priceDiff(n.negoPrice,n.floorPrice);
+      const diffColor="var(--tl)";
+      const isActive=n.periodEnd&&new Date(n.periodEnd)>=new Date();
+      return e("div",{key:n.id,className:"rpc",style:{borderLeft:"3px solid "+(isActive?"#c2410c":"#9ca3af")}},
+        e("div",{style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:5}},
+          e("div",null,
+            e("b",{style:{fontSize:13,color:"var(--nv)"}},n.caseName||seller?.ownerName||"—"),
+            n.devShop&&e("span",{style:{fontSize:12,color:"var(--tl)",marginLeft:6}},"・"+n.devShop),
+            isActive&&e("span",{className:"chip",style:{background:"#fee2e2",color:"#c2410c",marginLeft:6}},"斡旋中")
+          ),
+          e("div",{style:{display:"flex",gap:4,alignItems:"center"}},
+            e("span",{style:{fontSize:11,color:"var(--tl)"}},fmt(n.date)),
+            e("button",{onClick:()=>{if(confirm("刪除？"))save({negotiations:negotiations.filter(x=>x.id!==n.id)});},style:{background:"none",border:"none",color:"var(--bd)",cursor:"pointer",fontSize:14}},"✕")
+          )
+        ),
+        e("div",{style:{display:"flex",gap:14,flexWrap:"wrap",fontSize:12,marginTop:6}},
+          e("span",null,"出斡 ",e("b",{style:{color:"var(--nv)"}},comm(n.negoPrice)+"萬")),
+          n.floorPrice&&e("span",null,"底價 ",e("b",{style:{color:"var(--er)"}},comm(n.floorPrice)+"萬")),
+          diff!==null&&e("span",{style:{fontWeight:700,color:diffColor}},diff===0?"等於底價":"差 "+Math.abs(diff)+"萬"),
+          n.periodEnd&&e("span",{style:{color:"var(--tl)"}},fmt(n.periodStart)+"～"+fmt(n.periodEnd))
+        ),
+        n.notes&&e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:4}},n.notes)
+      );
+    }),
+    showAdd&&e(BuyerNegoModal,{buyer:b,ctx,
+      onClose:()=>setShowAdd(false),
+      onSave:d=>{
+        save({negotiations:[...negotiations,{id:uid(),memberId:user.name,buyerId:b.id,...d}]});
+        setShowAdd(false);
+      }
+    })
+  );
+}
+
+function BuyerNegoModal({buyer:b,ctx,onClose,onSave}){
+  const {data}=ctx;
+  const sellers=data.sellers||[];
+  const [sid,setSid]=useState("");
+  const [caseName,setCaseName]=useState("");
+  const [date,setDate]=useState(td());
+  const [negoPrice,setNegoPrice]=useState("");
+  const [floorPrice,setFloorPrice]=useState("");
+  const [periodStart,setPeriodStart]=useState(td());
+  const [periodEnd,setPeriodEnd]=useState(addD(td(),7));
+  const [devShop,setDevShop]=useState("");
+  const [notes,setNotes]=useState("");
+
+  const selObj=sellers.find(s=>s.id===sid);
+  const diff=priceDiff(negoPrice,floorPrice);
+  const diffColor=diff===null?"var(--tl)":diff<0?"var(--ok)":"var(--er)";
+
+  return e(Modal,{onClose,maxWidth:480},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:5}},"🤝 出斡旋記錄"),
+    e("div",{style:{fontSize:12,color:"var(--tl)",marginBottom:16}},"買方："+b.name+" 出斡旋"),
+    e(FRow,null,
+      e(FItem,{label:"物件（從屋主清單選）"},
+        e("select",{className:"sel",value:sid,onChange:ev=>{
+          setSid(ev.target.value);
+          const s=sellers.find(x=>x.id===ev.target.value);
+          if(s){
+            if(s.floorPrice)setFloorPrice(s.floorPrice);
+            setCaseName(s.ownerName+(s.address?" "+s.address:""));
+          }
+        }},
+          e("option",{value:""},"請選擇（或下方手填案名）"),
+          ...sellers.filter(s=>s.status!=="已結案").map(s=>e("option",{key:s.id,value:s.id},s.ownerName+" · "+(s.address||"")))
+        )
+      ),
+      e(FItem,{label:"案名（手動）"},
+        e(Inp,{value:caseName,onChange:ev=>setCaseName(ev.target.value),placeholder:"填寫物件案名或地址"})
+      ),
+      e(FItem,{label:"出斡日期"},e(Inp,{value:date,onChange:ev=>setDate(ev.target.value),type:"date"})),
+      e(FG2,null,
+        e(FItem,{label:"斡旋期間（起）"},e(Inp,{value:periodStart,onChange:ev=>setPeriodStart(ev.target.value),type:"date"})),
+        e(FItem,{label:"斡旋期間（迄）"},e(Inp,{value:periodEnd,onChange:ev=>setPeriodEnd(ev.target.value),type:"date"}))
+      ),
+      e(FG2,null,
+        e(FItem,{label:"出斡價格（萬）"},e(Inp,{value:negoPrice,onChange:ev=>setNegoPrice(ev.target.value),type:"number",placeholder:"買方出的金額"})),
+        e(FItem,{label:"底價（萬）"},e(Inp,{value:floorPrice,onChange:ev=>setFloorPrice(ev.target.value),type:"number",placeholder:selObj&&selObj.floorPrice?"自動帶入 "+selObj.floorPrice+"萬":"賣方底線"}))
+      ),
+      selObj&&selObj.floorPrice&&e("div",{style:{fontSize:11,color:"var(--tl)",marginTop:-6}},"💡 已自動帶入底價 "+selObj.floorPrice+"萬"),
+      diff!==null&&e("div",{style:{background:diff>=0?"#f0fdf4":"#fff2f2",border:"1px solid "+(diff>=0?"#86efac":"#ffb3b3"),borderRadius:8,padding:"10px 14px",fontSize:14,fontWeight:700,color:diff>=0?"var(--ok)":"var(--er)"}},
+        "📊 價差試算：",diff>=0?"差 "+diff+"萬":"差 "+Math.abs(diff)+"萬"
+      ),
+      e(FItem,{label:"來源（哪家同業）"},e(Inp,{value:devShop,onChange:ev=>setDevShop(ev.target.value),placeholder:"e.g. 信義房屋、永慶..."})),
+      e(FItem,{label:"備注"},e(Ta,{value:notes,onChange:ev=>setNotes(ev.target.value),placeholder:"屋主態度、後續方向..."}))
+    ),
+    e(FBtns,{onClose,onSave:()=>{
+      if(!caseName&&!sid)return alert("請填寫案名或選擇物件");
+      if(!negoPrice)return alert("請填寫出斡價格");
+      onSave({sellerId:sid,caseName,date,negoPrice,floorPrice,periodStart,periodEnd,devShop,notes});
+    }})
+  );
+}
+
+
+// ── Seller Nego Section (被收斡旋 shown in seller detail)
+function SellerNegoSection({seller:s,ctx}){
+  const {data,save,user,isM}=ctx;
+  const [showAdd,setShowAdd]=useState(false);
+  const negotiations=data.negotiations||[];
+  const sellerNegos=negotiations.filter(n=>n.sellerId===s.id)
+    .sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  if(!sellerNegos.length&&!isM&&s.memberId!==user.name)return null;
+
+  return e("div",{className:"card",style:{marginBottom:12}},
+    e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}},
+      e("div",{style:{fontWeight:700,fontSize:13,color:"var(--nv)"}},"🤝 被收斡旋記錄（"+sellerNegos.length+"件）"),
+      e("button",{className:"btn bsm",style:{background:"#fff7ed",color:"#c2410c",border:"1px solid #fed7aa"},
+        onClick:()=>setShowAdd(true)},"＋ 新增收斡")
+    ),
+    sellerNegos.length===0&&e("div",{style:{fontSize:12,color:"var(--tl)",textAlign:"center",padding:"12px 0"}},"尚無被收斡旋記錄"),
+    sellerNegos.map(n=>{
+      const diff=priceDiff(n.negoPrice,n.floorPrice||s.floorPrice);
+      const flr=n.floorPrice||s.floorPrice;
+      const diffColor="var(--tl)";
+      const isActive=n.periodEnd&&new Date(n.periodEnd)>=new Date();
+      return e("div",{key:n.id,style:{borderTop:"1px solid #f0ece4",paddingTop:10,marginTop:8}},
+        e("div",{style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:6}},
+          e("div",null,
+            e("span",{style:{fontWeight:600,fontSize:13}},n.caseName||"本案"),
+            n.devShop&&e("span",{style:{fontSize:12,color:"var(--tl)",marginLeft:8}},"開發："+n.devShop),
+            isActive&&e("span",{className:"chip",style:{background:"#fee2e2",color:"#c2410c",marginLeft:6}},"斡旋中")
+          ),
+          e("button",{onClick:()=>{if(confirm("刪除？"))save({negotiations:negotiations.filter(x=>x.id!==n.id)});},
+            style:{background:"none",border:"none",color:"var(--bd)",cursor:"pointer",fontSize:14}},"✕")
+        ),
+        e("div",{style:{display:"flex",gap:12,flexWrap:"wrap",fontSize:12,marginTop:6}},
+          e("span",null,"斡旋價 ",e("b",{style:{color:"var(--nv)"}},comm(n.negoPrice)+"萬")),
+          flr&&e("span",null,"底價 ",e("b",{style:{color:"var(--er)"}},comm(flr)+"萬")),
+          diff!==null&&e("span",{style:{fontWeight:700,color:diffColor}},
+            diff===0?"等於底價":"差 "+Math.abs(diff)+"萬"
+          ),
+          n.periodEnd&&e("span",{style:{color:"var(--tl)"}},"期限："+fmt(n.periodStart)+"～"+fmt(n.periodEnd))
+        )
+      );
+    }),
+    showAdd&&e(NegotiationModal,{
+      initial:{sellerId:s.id,floorPrice:s.floorPrice||""},
+      ctx,
+      onClose:()=>setShowAdd(false),
+      onSave:d=>{
+        save({negotiations:[...negotiations,{id:uid(),memberId:user.name,...d,sellerId:s.id}]});
+        setShowAdd(false);
+      }
+    })
+  );
+}
+
+
+// ── Negotiation Module (收斡旋)
+function NegotiationModule({ctx}){
+  const {data,save,user,isM,allM}=ctx;
+  const [showAdd,setShowAdd]=useState(false);
+  const [editN,setEditN]=useState(null);
+  const negotiations=data.negotiations||[];
+  const myNego=isM?negotiations:negotiations.filter(n=>n.memberId===user.name);
+  const mNego=myNego.filter(n=>n.date&&n.date.startsWith(ym()));
+
+  return e("div",null,
+    e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14,flexWrap:"wrap",gap:8}},
+      e("div",null,
+        e("div",{style:{fontWeight:700,fontSize:15,color:"var(--nv)"}},"🤝 收斡旋記錄"),
+        e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:2}},"本月收斡：",e("b",{style:{color:"#c2410c"}},mNego.length),"件")
+      ),
+      e("button",{className:"btn bp bsm",onClick:()=>{setEditN(null);setShowAdd(true);}},"＋ 新增收斡")
+    ),
+    myNego.length===0&&e(Empty,{icon:"🤝",msg:"尚無收斡記錄"}),
+    [...myNego].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(n=>{
+      const seller=( data.sellers||[]).find(s=>s.id===n.sellerId);
+      const diff=priceDiff(n.negoPrice,n.floorPrice);
+      const diffColor=diff===null?"var(--tl)":diff<0?"var(--ok)":"var(--er)";
+      const diffLabel=diff===null?"未知":diff===0?"等於底價":"差 "+Math.abs(diff)+"萬";
+      const isActive=n.periodEnd&&new Date(n.periodEnd)>=new Date();
+      return e("div",{key:n.id,className:"card",style:{marginBottom:10,borderLeft:"3px solid "+(isActive?"#c2410c":"#9ca3af")}},
+        e("div",{style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}},
+          e("div",null,
+            e("div",{style:{fontWeight:700,color:"var(--nv)",fontSize:14}},n.caseName||seller?.ownerName||"—"),
+            e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:2}},
+              n.memberId,(n.devShop?" · 開發："+n.devShop:"")," · ",fmt(n.date)
+            )
+          ),
+          e("div",{style:{display:"flex",gap:6,alignItems:"center"}},
+            isActive&&e("span",{className:"bdg",style:{background:"#fee2e2",color:"#c2410c"}},"斡旋中"),
+            !isActive&&n.periodEnd&&e("span",{className:"bdg",style:{background:"#f1f5f9",color:"#94a3b8"}},"已到期"),
+            (isM||n.memberId===user.name)&&e("button",{className:"btn bo bsm",onClick:()=>{setEditN(n);setShowAdd(true);}},"編輯"),
+            isM&&e("button",{className:"btn be bsm",onClick:()=>{if(confirm("刪除？"))save({negotiations:negotiations.filter(x=>x.id!==n.id)});}},"刪除")
+          )
+        ),
+        e("div",{className:"dvd"}),
+        e("div",{style:{display:"flex",gap:16,flexWrap:"wrap",fontSize:13}},
+          e("div",null,
+            e("div",{className:"lbl"},"斡旋價格"),
+            e("b",{style:{color:"var(--nv)",fontSize:15}},n.negoPrice?comm(n.negoPrice)+"萬":"-")
+          ),
+          e("div",null,
+            e("div",{className:"lbl"},"底價"),
+            e("b",{style:{color:"var(--er)"}},n.floorPrice?comm(n.floorPrice)+"萬":"-")
+          ),
+          e("div",null,
+            e("div",{className:"lbl"},"價差"),
+            e("b",{style:{color:diffColor}},diffLabel)
+          ),
+          n.periodStart&&e("div",null,
+            e("div",{className:"lbl"},"斡旋期間"),
+            e("span",null,fmt(n.periodStart)," ～ ",fmt(n.periodEnd))
+          )
+        ),
+        n.notes&&e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:6}},n.notes)
+      );
+    }),
+    showAdd&&e(NegotiationModal,{initial:editN,ctx,
+      onClose:()=>{setShowAdd(false);setEditN(null);},
+      onSave:d=>{
+        if(editN)save({negotiations:negotiations.map(x=>x.id===editN.id?{...x,...d}:x)});
+        else save({negotiations:[...negotiations,{id:uid(),memberId:user.name,...d}]});
+        setShowAdd(false);setEditN(null);
+      }
+    })
+  );
+}
+
+function NegotiationModal({initial:n,ctx,onClose,onSave}){
+  const {data,isM,user,allM}=ctx;
+  const sellers=data.sellers||[];
+  const [sid,setSid]=useState(n?n.sellerId||"":"");
+  const [caseName,setCaseName]=useState(n?n.caseName||"":"");
+  const [date,setDate]=useState(n?n.date||td():td());
+  const [negoPrice,setNegoPrice]=useState(n?n.negoPrice||"":"");
+  const [floorPrice,setFloorPrice]=useState(n?n.floorPrice||"":"");
+  const [periodStart,setPeriodStart]=useState(n?n.periodStart||td():td());
+  const [periodEnd,setPeriodEnd]=useState(n?n.periodEnd||addD(td(),7):addD(td(),7));
+  const [devShop,setDevShop]=useState(n?n.devShop||"":"");
+  const [notes,setNotes]=useState(n?n.notes||"":"");
+  const [memberId,setMemberId]=useState(n?n.memberId||(isM?"":user.name):(isM?"":user.name));
+
+  // Auto-fill floor price from seller
+  const selObj=sellers.find(s=>s.id===sid);
+
+  const diff=priceDiff(negoPrice,floorPrice);
+  const diffColor=diff===null?"var(--tl)":diff<0?"var(--ok)":"var(--er)";
+  const diffLabel=diff===null?null:diff===0?"等於底價":"差 "+Math.abs(diff)+"萬";
+
+  return e(Modal,{onClose},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:5}},"🤝 新增收斡旋記錄"),
+    e("div",{style:{fontSize:12,color:"var(--tl)",marginBottom:16}},"收到買方斡旋，記錄詳情並自動計算價差"),
+    e(FRow,null,
+      e(FItem,{label:"案名 / 物件（可選）"},
+        e("select",{className:"sel",value:sid,onChange:ev=>{
+          setSid(ev.target.value);
+          const s=sellers.find(x=>x.id===ev.target.value);
+          if(s){
+            if(s.floorPrice)setFloorPrice(s.floorPrice);
+            if(s.ownerName)setCaseName(s.ownerName+(s.address?" "+s.address:""));
+          }
+        }},
+          e("option",{value:""},"請選擇（或下方手動輸入案名）"),
+          ...sellers.filter(s=>s.status!=="已結案").map(s=>e("option",{key:s.id,value:s.id},s.ownerName+" · "+(s.address||"")))
+        )
+      ),
+      e(FItem,{label:"收斡案名（手動輸入）"},
+        e(Inp,{value:caseName,onChange:ev=>setCaseName(ev.target.value),placeholder:"例：北屯路三段XX號"})
+      ),
+      e(FItem,{label:"收斡日期"},e(Inp,{value:date,onChange:ev=>setDate(ev.target.value),type:"date"})),
+      e(FG2,null,
+        e(FItem,{label:"斡旋期間（起）"},e(Inp,{value:periodStart,onChange:ev=>setPeriodStart(ev.target.value),type:"date"})),
+        e(FItem,{label:"斡旋期間（迄）"},e(Inp,{value:periodEnd,onChange:ev=>setPeriodEnd(ev.target.value),type:"date"}))
+      ),
+      e(FG2,null,
+        e(FItem,{label:"斡旋價格（萬）"},e(Inp,{value:negoPrice,onChange:ev=>setNegoPrice(ev.target.value),type:"number",placeholder:"買方出的價格"})),
+        e(FItem,{label:"底價（萬）"},e(Inp,{value:floorPrice,onChange:ev=>setFloorPrice(ev.target.value),type:"number",placeholder:selObj?"自動帶入 "+selObj.floorPrice+"萬":"賣方底線"}))
+      ),
+      selObj&&selObj.floorPrice&&e("div",{style:{fontSize:11,color:"var(--tl)",marginTop:-6}},"💡 已從屋主資料帶入底價 "+selObj.floorPrice+"萬"),
+      diff!==null&&e("div",{style:{background:"#f8f7f4",border:"1px solid var(--bd)",borderRadius:8,padding:"10px 14px",fontSize:14,fontWeight:700,color:"var(--nv)"}},
+        "📊 與底價相差：",diffLabel
+      ),
+      e(FItem,{label:"開發店名"},e(Inp,{value:devShop,onChange:ev=>setDevShop(ev.target.value),placeholder:"哪家同業帶來的斡旋"})),
+      isM&&e(FItem,{label:"負責組員"},e(Sel,{value:memberId,onChange:ev=>setMemberId(ev.target.value),options:allM.map(m=>({v:m.name,l:(m.avatar||"👤")+" "+m.name}))})),
+      e(FItem,{label:"備注"},e(Ta,{value:notes,onChange:ev=>setNotes(ev.target.value),placeholder:"屋主態度、後續動作..."}))
+    ),
+    e(FBtns,{onClose,onSave:()=>{
+      if(!caseName&&!sid)return alert("請填寫案名或選擇物件");
+      onSave({sellerId:sid,caseName,date,negoPrice,floorPrice,periodStart,periodEnd,devShop,notes,memberId});
+    }})
+  );
+}
+
+
+// ── Featured
+function FeaturedModule({ctx}){
+  const {data,save,user}=ctx;
+  const [showAdd,setShowAdd]=useState(false);
+  const [editF,setEditF]=useState(null);
+  const featured=data.featured||[];
+  const sellers=data.sellers||[];
+  return e("div",null,
+    e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}},
+      e("div",{style:{fontWeight:700,fontSize:15,color:"var(--nv)"}},"⭐ 強銷案（A案）提報"),
+      e("button",{className:"btn bp bsm",onClick:()=>{setEditF(null);setShowAdd(true);}},"＋ 提報")
+    ),
+    featured.length===0&&e(Empty,{icon:"⭐",msg:"尚無強銷案提報"}),
+    featured.map(f=>{
+      const s=sellers.find(x=>x.id===f.sellerId);
+      return e("div",{key:f.id,className:"card",style:{marginBottom:10,borderLeft:"3px solid var(--gd)"}},
+        e("div",{style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}},
+          e("div",null,
+            e("div",{style:{fontWeight:700,color:"var(--nv)"}},(s?s.ownerName:"—")+" · "+(s?s.address||"":"")),
+            e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:2}},"提報人："+f.memberId+" · "+f.month)
+          ),
+          e("div",{style:{display:"flex",gap:6}},
+            (isM||f.memberId===user.name)&&e("button",{className:"btn bo bsm",onClick:()=>{setEditF(f);setShowAdd(true);}},"編輯"),
+            isM&&e("button",{className:"btn be bsm",onClick:()=>{if(confirm("刪除？"))save({featured:featured.filter(x=>x.id!==f.id)});}},"刪除")
+          )
+        ),
+        f.notes&&e("div",null,e("div",{className:"dvd"}),e("div",{style:{fontSize:13,color:"var(--tl)"}},f.notes)),
+        isM&&e("div",null,
+          e("div",{className:"dvd"}),
+          e("div",{style:{display:"flex",gap:12,flexWrap:"wrap",fontSize:13}},
+            e("div",null,e("div",{className:"lbl"},"開發獎金"),e("b",{style:{color:"var(--wn)"}},f.devBonus?comm(f.devBonus)+"元":"-")," ",f.devPaid?e("span",{style:{color:"var(--ok)",fontSize:11}},"✔ 已發"):e("span",{style:{color:"var(--er)",fontSize:11}},"⏳ 未發")),
+            e("div",null,e("div",{className:"lbl"},"銷售獎金"),e("b",{style:{color:"var(--wn)"}},f.salesBonus?comm(f.salesBonus)+"元":"-")," ",f.salesPaid?e("span",{style:{color:"var(--ok)",fontSize:11}},"✔ 已發"):e("span",{style:{color:"var(--er)",fontSize:11}},"⏳ 未發"))
+          )
+        )
+      );
+    }),
+    showAdd&&e(FeaturedModal,{initial:editF,ctx,onClose:()=>{setShowAdd(false);setEditF(null);},onSave:d=>{
+      if(editF)save({featured:featured.map(x=>x.id===editF.id?{...x,...d}:x)});
+      else save({featured:[...featured,{id:uid(),memberId:user.name,month:ym(),...d}]});
+      setShowAdd(false);setEditF(null);
+    }})
+  );
+}
+
+// ── Transactions
+function TxModule({ctx}){
+  const {data,save,isM,user,allM}=ctx;
+  const [showAdd,setShowAdd]=useState(false);
+  const [editT,setEditT]=useState(null);
+  const transactions=data.transactions||[];
+  const txs=isM?transactions:transactions.filter(t=>t.devId===user.name||t.salesId===user.name);
+  const total=txs.reduce((s,t)=>s+(Number(t.commission)||0),0);
+  const sellers=data.sellers||[];
+  const buyers=data.buyers||[];
+  return e("div",null,
+    e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}},
+      e("div",null,e("div",{style:{fontWeight:700,fontSize:15,color:"var(--nv)"}},"💰 成交記錄"),e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:2}},txs.length+" 筆 · 總佣金 "+comm(total)+" 元")),
+      e("button",{className:"btn bp bsm",onClick:()=>{setEditT(null);setShowAdd(true);}},"＋ 新增成交")
+    ),
+    txs.length===0&&e(Empty,{icon:"💰",msg:"尚無成交記錄"}),
+    [...txs].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(t=>{
+      const s=sellers.find(x=>x.id===t.sellerId);
+      const b=buyers.find(x=>x.id===t.buyerId);
+      return e("div",{key:t.id,className:"card",style:{marginBottom:10,borderLeft:"3px solid var(--ok)"}},
+        e("div",{style:{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}},
+          e("div",null,e("div",{style:{fontWeight:700,color:"var(--nv)"}},(s?s.ownerName:t.propNote)||"?"),e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:2}},fmt(t.date)+(b?" · 買方："+b.name:"")+(t.saleType?" · "+t.saleType:""))),
+          isM&&e("div",{style:{display:"flex",gap:5}},e("button",{className:"btn bo bsm",onClick:()=>{setEditT(t);setShowAdd(true);}},"編輯"),e("button",{className:"btn be bsm",onClick:()=>{if(confirm("刪除？"))save({transactions:transactions.filter(x=>x.id!==t.id)});}},"刪除"))
+        ),
+        e("div",{className:"dvd"}),
+        e("div",{style:{display:"flex",gap:14,flexWrap:"wrap",fontSize:13,marginTop:6}},
+          e("div",null,e("div",{className:"lbl"},"成交總價"),e("b",{style:{color:"var(--nv)",fontSize:16}},comm(t.price)+" 萬")),
+          e("div",null,
+            e("div",{className:"lbl"},"業績/傭金"),
+            e("b",{style:{color:"var(--ok)",fontSize:15}},(t.commWan||t.totalComm)?(comm(t.commWan||t.totalComm))+" 萬":"—"),
+            t.commPct&&e("span",{style:{fontSize:11,color:"var(--tl)",marginLeft:4}},"("+t.commPct+"%)")
+          ),
+          t.personalComm&&e("div",null,e("div",{className:"lbl"},"實領獎金"),e("b",{style:{color:"#7c3aed"}},t.personalComm)),
+          e("div",null,e("div",{className:"lbl"},"開發／銷售"),e("span",null,(t.devId||"-")+" / "+(t.salesId||"-")))
+        ),
+        t.terms&&t.terms.length>0&&e("div",{style:{marginTop:8,padding:"8px 12px",background:"#fffbee",border:"1px solid #fcd34d",borderRadius:8,fontSize:12,color:"#92400e"}},
+          "⚠️ 特殊條款：",t.terms.join("、"),t.termNote?" · "+t.termNote:""
+        )
+      );
+    }),
+    showAdd&&e(TxModal,{initial:editT,ctx,onClose:()=>{setShowAdd(false);setEditT(null);},onSave:d=>{
+      if(editT)save({transactions:transactions.map(x=>x.id===editT.id?{...x,...d}:x)});
+      else save({transactions:[...transactions,{id:uid(),...d}]});
+      setShowAdd(false);setEditT(null);
+    }})
+  );
+}
+
+// ── Target Settings Panel
+function TargetSettingsPanel({ctx}){
+  const {data,save}=ctx;
+  const members=data.members||[];
+  const sellers=data.sellers||[];
+  const buyers=data.buyers||[];
+  const transactions=data.transactions||[];
+  const settings=data.settings||{};
+  const curYm=ym();
+  const pYm=prevYm();
+
+  // Compute each member's current month actuals
+  function getMemberActuals(name,month){
+    const mSellers=sellers.filter(s=>s.memberId===name&&s.createdAt&&s.createdAt.startsWith(month));
+    const mTx=transactions.filter(t=>(t.devId===name||t.salesId===name)&&t.date&&t.date.startsWith(month));
+    const mWan=mTx.reduce((s,t)=>s+txWan(t),0);
+    return {cases:mSellers.length,tx:mTx.length,wan:mWan};
+  }
+  function achRate(actual,target){if(!target)return null;return Math.round(actual/target*100);}
+  function rateColor(r){if(r===null)return"var(--tl)";if(r>=100)return"var(--ok)";if(r>=70)return"var(--wn)";return"var(--er)";}
+
+  return e("div",{style:{background:"#fff",border:"1px solid var(--bd)",borderRadius:16,padding:20,boxShadow:"0 2px 12px #00000009"}},
+    // Header
+    e("div",{style:{display:"flex",alignItems:"center",gap:10,marginBottom:18,paddingBottom:14,borderBottom:"2px solid #f0ece4"}},
+      e("div",{style:{width:40,height:40,background:"linear-gradient(135deg,#2d6a8f,#1a4a6b)",borderRadius:10,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20}},"📊"),
+      e("div",null,
+        e("div",{style:{fontWeight:700,fontSize:16,color:"var(--nv)"}},"業績目標設定"),
+        e("div",{style:{fontSize:11,color:"var(--tl)",marginTop:2}},fmtYm(curYm)+" 目標管理")
+      )
+    ),
+
+    // Group targets
+    e("div",{style:{background:"linear-gradient(135deg,#2d6a8f11,#1a4a6b08)",border:"1px solid #2d6a8f22",borderRadius:12,padding:"14px 16px",marginBottom:16}},
+      e("div",{style:{fontWeight:700,fontSize:13,color:"var(--nv)",marginBottom:12}},"🏢 全店目標"),
+      e("div",{className:"g3"},
+        e("div",null,
+          e("div",{className:"lbl"},"年度業績目標（萬）"),
+          e("input",{className:"inp",type:"number",min:1,value:settings.groupTarget||500,onChange:ev=>save({settings:{...settings,groupTarget:Number(ev.target.value)}})})
+        ),
+        e("div",null,
+          e("div",{className:"lbl"},"本月全店業績目標（萬）"),
+          e("input",{className:"inp",type:"number",min:1,value:settings.monthlyRevTarget||50,onChange:ev=>save({settings:{...settings,monthlyRevTarget:Number(ev.target.value)}})})
+        ),
+        e("div",null,
+          e("div",{className:"lbl"},"本月全店進案目標（件）"),
+          e("input",{className:"inp",type:"number",min:1,value:settings.monthlyTarget||3,onChange:ev=>save({settings:{...settings,monthlyTarget:Number(ev.target.value)}})})
+        )
+      )
+    ),
+
+    // Per-member targets
+    members.length===0&&e("div",{style:{color:"var(--tl)",textAlign:"center",padding:20,fontSize:13}},"尚無組員，先新增組員"),
+    members.length>0&&e("div",null,
+      e("div",{style:{fontWeight:700,fontSize:13,color:"var(--nv)",marginBottom:10}},"👤 個人目標設定"),
+      e("div",{style:{overflowX:"auto"}},
+        e("table",{style:{width:"100%",borderCollapse:"collapse",fontSize:12}},
+          e("thead",null,
+            e("tr",{style:{background:"#f8f7f4"}},
+              ["組員","進案目標(件)","業績目標(萬)","成交目標(件)","本月達成率"].map((h,i)=>
+                e("th",{key:h,style:{padding:"8px 10px",textAlign:"left",color:"var(--tl)",fontWeight:600,fontSize:11,borderBottom:"2px solid var(--bd)",whiteSpace:"nowrap"}},h)
+              )
+            )
+          ),
+          e("tbody",null,
+            members.map(m=>{
+              const cur=getMemberActuals(m.name,curYm);
+              const prev=getMemberActuals(m.name,pYm);
+              const tgt={cases:m.tgtCases||0,wan:m.tgtWan||0,tx:m.tgtTx||0};
+              // Use best available target for overall rate
+              const overallRate=tgt.wan>0?achRate(cur.wan,tgt.wan):tgt.cases>0?achRate(cur.cases,tgt.cases):null;
+              const prevRate=tgt.wan>0?achRate(prev.wan,tgt.wan):tgt.cases>0?achRate(prev.cases,tgt.cases):null;
+              return e("tr",{key:m.name,style:{borderBottom:"1px solid #f0ece4"}},
+                e("td",{style:{padding:"10px 10px"}},
+                  e("div",{style:{fontWeight:600}},(m.avatar||"👤")+" "+m.name),
+                  prevRate!==null&&e("div",{style:{fontSize:10,color:rateColor(prevRate),marginTop:2}},
+                    "上月："+prevRate+"%"+(prevRate>=100?" 🎉":"")
+                  )
+                ),
+                e("td",{style:{padding:"10px 10px"}},
+                  e("div",{style:{display:"flex",alignItems:"center",gap:6}},
+                    e("input",{type:"number",min:0,value:m.tgtCases||0,onChange:ev=>save({members:members.map(x=>x.name===m.name?{...x,tgtCases:Number(ev.target.value)}:x)}),style:{width:60,padding:"4px 8px",fontSize:12,border:"1.5px solid var(--bd)",borderRadius:6,outline:"none"}}),
+                    e("span",{style:{fontSize:11,color:"var(--tl)"}},"件")
+                  ),
+                  tgt.cases>0&&e("div",{style:{fontSize:10,color:rateColor(achRate(cur.cases,tgt.cases)),marginTop:2}},
+                    "本月："+cur.cases+"件 ("+achRate(cur.cases,tgt.cases)+"%)"
+                  )
+                ),
+                e("td",{style:{padding:"10px 10px"}},
+                  e("div",{style:{display:"flex",alignItems:"center",gap:6}},
+                    e("input",{type:"number",min:0,value:m.tgtWan||0,onChange:ev=>save({members:members.map(x=>x.name===m.name?{...x,tgtWan:Number(ev.target.value)}:x)}),style:{width:65,padding:"4px 8px",fontSize:12,border:"1.5px solid var(--bd)",borderRadius:6,outline:"none"}}),
+                    e("span",{style:{fontSize:11,color:"var(--tl)"}},"萬")
+                  ),
+                  tgt.wan>0&&e("div",{style:{fontSize:10,color:rateColor(achRate(cur.wan,tgt.wan)),marginTop:2}},
+                    "本月："+cur.wan+"萬 ("+achRate(cur.wan,tgt.wan)+"%)"
+                  )
+                ),
+                e("td",{style:{padding:"10px 10px"}},
+                  e("div",{style:{display:"flex",alignItems:"center",gap:6}},
+                    e("input",{type:"number",min:0,value:m.tgtTx||0,onChange:ev=>save({members:members.map(x=>x.name===m.name?{...x,tgtTx:Number(ev.target.value)}:x)}),style:{width:55,padding:"4px 8px",fontSize:12,border:"1.5px solid var(--bd)",borderRadius:6,outline:"none"}}),
+                    e("span",{style:{fontSize:11,color:"var(--tl)"}},"件")
+                  ),
+                  tgt.tx>0&&e("div",{style:{fontSize:10,color:rateColor(achRate(cur.tx,tgt.tx)),marginTop:2}},
+                    "本月："+cur.tx+"件 ("+achRate(cur.tx,tgt.tx)+"%)"
+                  )
+                ),
+                e("td",{style:{padding:"10px 10px"}},
+                  overallRate===null?e("span",{style:{color:"var(--tl)",fontSize:11}},"未設定目標"):
+                  e("div",null,
+                    e("div",{style:{fontWeight:700,fontSize:16,color:rateColor(overallRate)}},overallRate+"%"),
+                    e("div",{style:{height:6,background:"#e5e1d8",borderRadius:3,marginTop:4,overflow:"hidden"}},
+                      e("div",{style:{height:"100%",width:Math.min(overallRate,100)+"%",background:rateColor(overallRate),borderRadius:3,transition:"width .5s"}})
+                    )
+                  )
+                )
+              );
+            })
+          )
+        )
+      )
+    )
+  );
+}
+
+// ── Member Target Card (shown in member dashboard)
+function MemberTargetCard({ctx}){
+  const {data,user}=ctx;
+  const sellers=data.sellers||[];
+  const transactions=data.transactions||[];
+  const m=(data.members||[]).find(x=>x.name===user.name)||{};
+  const curYm2=ym();
+  const pYm=prevYm();
+
+  if(!m.tgtCases&&!m.tgtWan&&!m.tgtTx)return null;
+
+  const cur={
+    cases:sellers.filter(s=>s.memberId===user.name&&s.createdAt&&s.createdAt.startsWith(curYm2)).length,
+    wan:transactions.filter(t=>(t.devId===user.name||t.salesId===user.name)&&t.date&&t.date.startsWith(curYm2)).reduce((s,t)=>s+txWan(t),0),
+    tx:transactions.filter(t=>(t.devId===user.name||t.salesId===user.name)&&t.date&&t.date.startsWith(curYm2)).length
+  };
+  const prev={
+    cases:sellers.filter(s=>s.memberId===user.name&&s.createdAt&&s.createdAt.startsWith(pYm)).length,
+    wan:transactions.filter(t=>(t.devId===user.name||t.salesId===user.name)&&t.date&&t.date.startsWith(pYm)).reduce((s,t)=>s+txWan(t),0),
+    tx:transactions.filter(t=>(t.devId===user.name||t.salesId===user.name)&&t.date&&t.date.startsWith(pYm)).length
+  };
+
+  function rate(a,t){if(!t)return null;return Math.round(a/t*100);}
+  function rc(r){if(r===null)return"var(--tl)";if(r>=100)return"var(--ok)";if(r>=70)return"var(--wn)";return"var(--er)";}
+
+  const items=[
+    m.tgtCases?{l:"本月進案",cur:cur.cases+"件",tgt:m.tgtCases+"件",r:rate(cur.cases,m.tgtCases),prevA:prev.cases,prevT:m.tgtCases}:null,
+    m.tgtWan?{l:"本月業績",cur:cur.wan+"萬",tgt:m.tgtWan+"萬",r:rate(cur.wan,m.tgtWan),prevA:prev.wan,prevT:m.tgtWan}:null,
+    m.tgtTx?{l:"本月成交",cur:cur.tx+"件",tgt:m.tgtTx+"件",r:rate(cur.tx,m.tgtTx),prevA:prev.tx,prevT:m.tgtTx}:null,
+  ].filter(Boolean);
+
+  return e("div",{className:"card",style:{marginBottom:12,borderLeft:"3px solid #c8a96a"}},
+    e("div",{style:{fontWeight:700,fontSize:13,color:"var(--nv)",marginBottom:10,display:"flex",justifyContent:"space-between"}},
+      e("span",null,"🎯 本月工作目標"),
+      e("span",{style:{fontSize:11,color:"var(--tl)"}},fmtYm(curYm2))
+    ),
+    e("div",{style:{display:"flex",flexDirection:"column",gap:10}},
+      items.map(it=>e("div",{key:it.l},
+        e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}},
+          e("span",{style:{fontSize:12,color:"var(--tm)",fontWeight:600}},it.l),
+          e("div",{style:{display:"flex",gap:8,alignItems:"center"}},
+            e("span",{style:{fontSize:13,fontWeight:700,color:rc(it.r)}},it.cur),
+            e("span",{style:{fontSize:11,color:"var(--tl)"}},"/ "+it.tgt),
+            it.r!==null&&e("span",{style:{fontSize:12,fontWeight:700,color:rc(it.r)}},it.r+"%")
+          )
+        ),
+        e("div",{style:{height:7,background:"#e5e1d8",borderRadius:4,overflow:"hidden"}},
+          e("div",{style:{height:"100%",width:Math.min(it.r||0,100)+"%",background:rc(it.r),borderRadius:4,transition:"width .6s ease"}})
+        ),
+        it.prevT&&e("div",{style:{fontSize:10,color:"var(--tl)",marginTop:3}},
+          "上月達成："+it.prevA+(typeof it.prevA==="number"&&it.l.includes("業績")?"萬":"件")+" / "+it.prevT+(typeof it.prevT==="number"&&it.l.includes("業績")?"萬":"件")+" = "+rate(it.prevA,it.prevT)+"%"
+        )
+      ))
+    )
+  );
+}
+
+
+// ── Welfare Module (休假 + 福利 + 年終)
+function WelfareModule({ctx}){
+  const {data,save,user,isM,allM}=ctx;
+  const [tab,setTab]=useState("vacation");
+  const vacations=data.vacations||[];
+  const transactions=data.transactions||[];
+  const members=data.members||[];
+  const now=new Date();
+  const curMonth=now.toISOString().slice(0,7);
+  const curYear=now.getFullYear().toString();
+
+  // Year-end bonus: 1% of annual revenue
+  const yearRevenue=transactions.filter(t=>t.date&&t.date.startsWith(curYear)).reduce((s,t)=>s+txWan(t),0);
+  const yearEndBonus=Math.round(yearRevenue*10000*0.01);
+
+  return e("div",null,
+    e("div",{className:"tnav",style:{marginBottom:13}},
+      [["vacation","🏖️ 休假行事曆"],["bonus","🎁 年終獎金"]].map(([t,l])=>
+        e("button",{key:t,className:"tbtn"+(tab===t?" on":""),onClick:()=>setTab(t)},l)
+      )
+    ),
+
+    tab==="vacation"&&e(VacationPanel,{ctx}),
+
+    tab==="bonus"&&e("div",null,
+      isM&&e("div",{className:"card",style:{marginBottom:12,background:"linear-gradient(135deg,#fdf6ea,#fff8f0)",borderLeft:"3px solid #c8a96a"}},
+        e("div",{style:{fontWeight:700,fontSize:15,color:"var(--nv)",marginBottom:8}},"🎁 "+curYear+"年 全店年終獎金"),
+        e("div",{style:{fontSize:12,color:"var(--tl)",marginBottom:14}},"計算規則：個人年度業績（傭金）× 1%，年底由店長發放"),
+        e("div",{style:{display:"flex",gap:16,flexWrap:"wrap",marginBottom:16}},
+          e("div",{style:{textAlign:"center",background:"#fff",borderRadius:10,padding:"14px 20px",border:"1px solid #c8a96a44"}},
+            e("div",{className:"lbl"},"全店年度業績（傭金）"),
+            e("div",{style:{fontSize:24,fontWeight:700,color:"var(--nv)"}},yearRevenue+"萬")
+          ),
+          e("div",{style:{textAlign:"center",background:"#fff8f0",borderRadius:10,padding:"14px 20px",border:"2px solid #c8a96a"}},
+            e("div",{className:"lbl"},"年終獎金池（1%）"),
+            e("div",{style:{fontSize:24,fontWeight:700,color:"#c8a96a"}},comm(yearEndBonus)+"元")
+          )
+        ),
+        members.length>0&&e("div",null,
+          e("div",{style:{fontWeight:600,fontSize:13,color:"var(--nv)",marginBottom:8}},"各組員明細"),
+          e("table",{className:"tbl"},
+            e("thead",null,e("tr",null,["組員","年度業績","預計年終"].map(h=>e("th",{key:h},h)))),
+            e("tbody",null,
+              [...members,{name:MGR,avatar:"🐱"}].map(m=>{
+                const mWan=transactions.filter(t=>t.date&&t.date.startsWith(curYear)&&(t.devId===m.name||t.salesId===m.name)).reduce((s,t)=>s+txWan(t),0);
+                const mBonus=calcYearEnd(mWan);
+                return e("tr",{key:m.name},
+                  e("td",{style:{fontWeight:600}},(m.avatar||"👤")+" "+m.name),
+                  e("td",null,mWan+"萬"),
+                  e("td",{style:{fontWeight:700,color:"#c8a96a"}},mBonus>0?comm(mBonus)+"元":"—")
+                );
+              })
+            )
+          )
+        )
+      ),
+      !isM&&e("div",null,
+        e("div",{className:"card",style:{background:"linear-gradient(135deg,#fdf6ea,#fff8f0)",borderLeft:"3px solid #c8a96a"}},
+          e("div",{style:{fontWeight:700,fontSize:15,color:"var(--nv)",marginBottom:6}},"🎁 我的年終獎金預估"),
+          e("div",{style:{fontSize:12,color:"var(--tl)",marginBottom:14}},"計算規則：我的年度業績 × 1%"),
+          (()=>{
+            const myWan=transactions.filter(t=>t.date&&t.date.startsWith(curYear)&&(t.devId===user.name||t.salesId===user.name)).reduce((s,t)=>s+txWan(t),0);
+            const myBonus=calcYearEnd(myWan);
+            return e("div",{style:{display:"flex",gap:16,flexWrap:"wrap"}},
+              e("div",{style:{textAlign:"center",background:"#fff",borderRadius:10,padding:"14px 20px",border:"1px solid #c8a96a44",flex:1}},
+                e("div",{className:"lbl"},"我的年度業績"),
+                e("div",{style:{fontSize:26,fontWeight:700,color:"var(--nv)"}},myWan+"萬")
+              ),
+              e("div",{style:{textAlign:"center",background:"#fff8f0",borderRadius:10,padding:"14px 20px",border:"2px solid #c8a96a",flex:1}},
+                e("div",{className:"lbl"},"年終獎金預估（1%）"),
+                e("div",{style:{fontSize:26,fontWeight:700,color:"#c8a96a"}},myBonus>0?comm(myBonus)+"元":"尚無業績")
+              )
+            );
+          })()
+        )
+      )
+    )
+  );
+}
+
+// ── Vacation helpers (outside component to avoid recreation)
+const VAC_TYPES=["一般假","特休"];
+const VAC_CLR={"一般假":["#fed7aa","#f97316","#c2410c"],"特休":["#bfdbfe","#3b82f6","#1d4ed8"]};
+
+// Render avatar - emoji string or pixel art SVG
+function AvatarDisplay({av,size}){
+  if(!av)return e("span",{style:{fontSize:size||22}},"👤");
+  if(av.startsWith("__px__")){
+    const name=av.slice(6);
+    const svg=PIXEL_AVATARS[name];
+    if(!svg)return e("span",{style:{fontSize:size||22}},"🎮");
+    return e("div",{dangerouslySetInnerHTML:{__html:svg},style:{width:size||36,height:size||36,display:"inline-block",borderRadius:6,overflow:"hidden",verticalAlign:"middle"}});
+  }
+  return e("span",{style:{fontSize:size||22,lineHeight:1}},av);
+}
+
+function localYm(date){
+  const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0");
+  return y+"-"+m;
+}
+function nextMonthYm(date){
+  const d=new Date(date.getFullYear(),date.getMonth()+1,1);
+  return localYm(d);
+}
+
+function VacDayBtn({day,dateStr,vac,specials,isFirst,size,onClick}){
+  const vacType=vac&&vac.type;
+  const clr=VAC_CLR[vacType]||["#f8f7f4","var(--bd)","var(--t)"];
+  const [bgClr,bdClr,txClr]=clr;
+  const border=vac?bdClr:"var(--bd)";
+  const color=vac?txClr:isFirst?"var(--nv)":"var(--t)";
+  const sz=size||36;
+  return e("button",{
+    key:dateStr,onClick,
+    title:specials.map(s=>s.title).join("、"),
+    style:{
+      width:sz,height:sz+4,borderRadius:8,border:"1.5px solid "+border,
+      background:vac?bgClr:isFirst?"#e8f4fd":"#f8f7f4",
+      color,fontWeight:isFirst||vac?"700":"400",
+      cursor:"pointer",fontSize:12,position:"relative",
+      display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",
+      outline:isFirst?"2px solid #2d6a8f44":"none"
+    }},
+    e("span",null,day),
+    specials.length>0&&e("span",{style:{fontSize:8,lineHeight:1,color:"#7c3aed"}},"⭐")
+  );
+}
+
+function SpecialDayManager({ctx,selMonth}){
+  const {data,save,allM}=ctx;
+  const specialDays=data.specialDays||[];
+  const monthSpecials=specialDays.filter(s=>s.date&&s.date.startsWith(selMonth));
+  const [date,setDate]=useState(selMonth+"-01");
+  const [title,setTitle]=useState("");
+  const [stype,setStype]=useState("月會");
+  const [target,setTarget]=useState("all");
+  const STYPES=["月會","教育訓練","公司活動","自訂"];
+  return e("div",{className:"card",style:{marginBottom:12,borderLeft:"3px solid #7c3aed"}},
+    e("div",{style:{fontWeight:700,fontSize:13,color:"#7c3aed",marginBottom:10}},"⭐ 特殊日設定"),
+    e("div",{style:{display:"flex",gap:8,flexWrap:"wrap",marginBottom:10}},
+      e("input",{className:"inp",type:"date",value:date,onChange:ev=>setDate(ev.target.value),style:{width:140}}),
+      e("select",{className:"sel",value:stype,onChange:ev=>setStype(ev.target.value),style:{width:"auto"}},
+        STYPES.map(t=>e("option",{key:t},t))
+      ),
+      e("input",{className:"inp",value:title,onChange:ev=>setTitle(ev.target.value),placeholder:"說明（例：10:00 台中辦公室）",style:{flex:1,minWidth:120}}),
+      e("select",{className:"sel",value:target,onChange:ev=>setTarget(ev.target.value),style:{width:"auto"}},
+        e("option",{value:"all"},"全體"),
+        ...allM.filter(m=>m.name!==MGR).map(m=>e("option",{key:m.name,value:m.name},m.name))
+      ),
+      e("button",{className:"btn bp bsm",onClick:()=>{
+        if(!title.trim())return alert("請填寫說明");
+        save({specialDays:[...specialDays,{id:uid(),date,title:stype+(title?" · "+title:""),target}]});
+        setTitle("");
+      }},"新增")
+    ),
+    monthSpecials.length===0&&e("div",{style:{fontSize:12,color:"var(--tl)"}},"本月尚無特殊日"),
+    monthSpecials.map(s=>e("div",{key:s.id,style:{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"7px 0",borderTop:"1px solid #f0ece4",fontSize:13}},
+      e("div",null,
+        e("span",{style:{color:"#7c3aed",marginRight:6}},"⭐"),
+        e("b",null,s.date.slice(8)),"日　",s.title,
+        s.target!=="all"&&e("span",{style:{fontSize:11,color:"#7c3aed",marginLeft:6}},"（"+s.target+"）")
+      ),
+      e("button",{onClick:()=>save({specialDays:specialDays.filter(x=>x.id!==s.id)}),style:{background:"none",border:"none",color:"var(--bd)",cursor:"pointer",fontSize:16}},"✕")
+    ))
+  );
+}
+
+function VacationPanel({ctx}){
+  const {data,save,user,isM,allM}=ctx;
+  const now=new Date();
+  const todayDay=now.getDate();
+  const curYm=localYm(now);
+  const nxtYm=nextMonthYm(now);
+  const canPickNext=todayDay>=20;
+
+  const [selMonth,setSelMonth]=useState(curYm);
+  const [pickType,setPickType]=useState("一般假");
+  const [showSpecial,setShowSpecial]=useState(false);
+
+  const vacations=data.vacations||[];
+  const specialDays=data.specialDays||[];
+
+  const dim=new Date(Number(selMonth.slice(0,4)),Number(selMonth.slice(5)),0).getDate();
+  const days=Array.from({length:dim},(_,i)=>i+1);
+  const monthVacs=vacations.filter(v=>v.date&&v.date.startsWith(selMonth));
+  const monthSpecials=specialDays.filter(s=>s.date&&s.date.startsWith(selMonth));
+
+  function getVac(name,ds){return vacations.find(v=>v.memberId===name&&v.date===ds)||null;}
+  function getSpecials(ds){return monthSpecials.filter(s=>s.date===ds&&(s.target==="all"||s.target===user.name||isM));}
+
+  function toggleDay(name,ds,type){
+    const specials=getSpecials(ds);
+    if(specials.length>0&&!isM&&!confirm("⭐ 該日有："+specials.map(s=>s.title).join("、")+"，確定要排假？"))return;
+    const existing=getVac(name,ds);
+    if(existing){
+      if(existing.type===type)save({vacations:vacations.filter(v=>!(v.memberId===name&&v.date===ds))});
+      else save({vacations:vacations.map(v=>v.memberId===name&&v.date===ds?{...v,type}:v)});
+    } else {
+      save({vacations:[...vacations,{id:uid(),memberId:name,date:ds,type,by:user.name}]});
+    }
+  }
+
+  const allPeople=[{name:MGR,avatar:"🐱"},...(data.members||[])];
+
+  return e("div",null,
+    // Header + month switcher
+    e("div",{style:{display:"flex",gap:8,alignItems:"center",marginBottom:12,flexWrap:"wrap"}},
+      e("div",{style:{fontWeight:700,fontSize:15,color:"var(--nv)"}},isM?"🏖️ 全組行事曆":"🏖️ 排假行事曆"),
+      e("div",{style:{display:"flex",gap:6}},
+        e("button",{
+          className:"btn bsm"+(selMonth===curYm?" bp":" bo"),
+          onClick:()=>setSelMonth(curYm)
+        },"本月"),
+        e("button",{
+          className:"btn bsm"+(selMonth===nxtYm?" bp":" bo"),
+          style:{opacity:canPickNext?1:0.45},
+          onClick:()=>{
+            if(!canPickNext)return alert("每月20號後才開放排下個月假（目前"+todayDay+"號）");
+            setSelMonth(nxtYm);
+          }
+        },canPickNext?"下月":"下月 🔒")
+      ),
+      isM&&e("button",{
+        className:"btn bsm",
+        style:{background:"#f5f3ff",color:"#7c3aed",border:"1px solid #ddd6fe"},
+        onClick:()=>setShowSpecial(v=>!v)
+      },(showSpecial?"▲":"▼")+" 特殊日管理")
+    ),
+
+    // Special day manager (manager only)
+    isM&&showSpecial&&e(SpecialDayManager,{ctx,selMonth}),
+
+    // Legend
+    e("div",{style:{display:"flex",gap:12,flexWrap:"wrap",fontSize:12,marginBottom:10,alignItems:"center"}},
+      e("span",{style:{display:"flex",alignItems:"center",gap:4}},e("div",{style:{width:14,height:14,borderRadius:4,background:"#fed7aa",border:"1.5px solid #f97316"}})," 一般假"),
+      e("span",{style:{display:"flex",alignItems:"center",gap:4}},e("div",{style:{width:14,height:14,borderRadius:4,background:"#bfdbfe",border:"1.5px solid #3b82f6"}})," 特休"),
+      e("span",{style:{display:"flex",alignItems:"center",gap:4}},e("span",null,"⭐")," 特殊日")
+    ),
+
+    // Month title
+    e("div",{style:{fontWeight:600,fontSize:13,color:"var(--nv)",marginBottom:8}},
+      selMonth.slice(0,4)+"年"+Number(selMonth.slice(5))+"月"
+    ),
+
+    // Member: type picker + own calendar
+    !isM&&e("div",null,
+      e("div",{style:{display:"flex",gap:8,marginBottom:10,alignItems:"center",flexWrap:"wrap"}},
+        e("span",{style:{fontSize:12,color:"var(--tl)"}},"選類型後點日期："),
+        VAC_TYPES.map(t=>e("button",{key:t,className:"btn bsm",
+          style:{
+            background:pickType===t?VAC_CLR[t][1]:"transparent",
+            color:pickType===t?"#fff":VAC_CLR[t][1],
+            border:"1.5px solid "+VAC_CLR[t][1]
+          },
+          onClick:()=>setPickType(t)
+        },pickType===t?"✓ "+t:t))
+      ),
+      e("div",{className:"card",style:{marginBottom:10}},
+        e("div",{style:{display:"flex",flexWrap:"wrap",gap:5,marginBottom:10}},
+          days.map(d=>{
+            const ds=selMonth+"-"+String(d).padStart(2,"0");
+            return e(VacDayBtn,{key:ds,day:d,dateStr:ds,vac:getVac(user.name,ds),specials:getSpecials(ds),isFirst:d===1,size:38,onClick:()=>toggleDay(user.name,ds,pickType)});
+          })
+        ),
+        e("div",{style:{fontSize:12,color:"var(--tl)"}},
+          "一般假：",e("b",null,monthVacs.filter(v=>v.memberId===user.name&&v.type!=="特休").length),"天　",
+          "特休：",e("b",{style:{color:"#3b82f6"}},monthVacs.filter(v=>v.memberId===user.name&&v.type==="特休").length),"天"
+        )
+      )
+    ),
+
+    // Manager: all people calendars
+    isM&&e("div",null,
+      allPeople.map(person=>{
+        const pVacs=monthVacs.filter(v=>v.memberId===person.name);
+        const norCnt=pVacs.filter(v=>v.type!=="特休").length;
+        const anCnt=pVacs.filter(v=>v.type==="特休").length;
+        return e("div",{key:person.name,className:"card",style:{marginBottom:10}},
+          e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8,flexWrap:"wrap",gap:6}},
+            e("div",{style:{fontWeight:600,fontSize:13}},(person.avatar||"👤")+" "+person.name),
+            e("div",{style:{fontSize:12,color:"var(--tl)"}},
+              pVacs.length>0?e("span",null,"一般假 ",e("b",null,norCnt),"天　特休 ",e("b",{style:{color:"#3b82f6"}},anCnt),"天"):"本月無排假"
+            )
+          ),
+          e("div",{style:{display:"flex",flexWrap:"wrap",gap:4}},
+            days.map(d=>{
+              const ds=selMonth+"-"+String(d).padStart(2,"0");
+              const vac=getVac(person.name,ds);
+              return e(VacDayBtn,{key:ds,day:d,dateStr:ds,vac,specials:getSpecials(ds),isFirst:d===1,size:32,
+                onClick:()=>toggleDay(person.name,ds,vac?vac.type:"一般假")
+              });
+            })
+          )
+        );
+      })
+    )
+  );
+}
+
+
+// ── Manager Profile Modal
+function MgrProfileModal({ctx,onClose}){
+  const {data,save,user}=ctx;
+  const settings=data.settings||{};
+  const [name,setName]=useState(settings.mgrName||"店長");
+  const [pw,setPw]=useState("");
+  const [avatar,setAvatar]=useState(settings.mgrAvatar||"🐱");
+
+  return e(Modal,{onClose,maxWidth:420},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:18}},"✏️ 編輯店長帳號"),
+    e(FRow,null,
+      e("div",{style:{textAlign:"center",marginBottom:4}},
+        e(AvatarDisplay,{av:avatar,size:56}),
+        e("div",{style:{fontSize:11,color:"var(--tl)",marginTop:6}},"點選下方選擇頭像")
+      ),
+      e("div",null,
+        e("div",{className:"lbl"},"選擇頭像"),
+        Object.entries(AVATARS).map(([cat,emojis])=>e("div",{key:cat,style:{marginBottom:8}},
+          e("div",{style:{fontSize:11,color:"var(--tl)",marginBottom:4}},cat),
+          e("div",{style:{display:"flex",gap:6,flexWrap:"wrap"}},
+            emojis.map(em=>e("button",{key:em,onClick:()=>setAvatar(em),style:{
+              fontSize:22,padding:"4px 6px",border:"2px solid "+(avatar===em?"var(--nv)":"var(--bd)"),
+              borderRadius:8,background:avatar===em?"#2d6a8f18":"transparent",cursor:"pointer"
+            }},em))
+          )
+        )),
+        e("div",{style:{marginBottom:8}},
+          e("div",{style:{fontSize:11,color:"var(--tl)",marginBottom:4}},"🎮 像素藝術"),
+          e("div",{style:{display:"flex",gap:6,flexWrap:"wrap"}},
+            Object.entries(PIXEL_AVATARS).map(([pname,svg])=>e("button",{key:pname,title:pname,
+              onClick:()=>setAvatar("__px__"+pname),
+              style:{padding:2,border:"2px solid "+(avatar==="__px__"+pname?"var(--nv)":"var(--bd)"),
+                borderRadius:8,background:"transparent",cursor:"pointer",lineHeight:0}},
+              e("div",{dangerouslySetInnerHTML:{__html:svg}})
+            ))
+          )
+        )
+      ),
+      e(FItem,{label:"店長名稱"},
+        e(Inp,{value:name,onChange:ev=>setName(ev.target.value),placeholder:"例：蘇店長"})
+      ),
+      e(FItem,{label:"更改密碼（不改請留空）"},
+        e("input",{className:"inp",type:"password",value:pw,onChange:ev=>setPw(ev.target.value),placeholder:"輸入新密碼"})
+      )
+    ),
+    e("div",{style:{display:"flex",gap:8,marginTop:18,justifyContent:"flex-end"}},
+      e("button",{className:"btn bo",onClick:onClose},"取消"),
+      e("button",{className:"btn bp",onClick:()=>{
+        if(!name.trim())return alert("請填寫名稱");
+        const newSettings={...settings,mgrName:name.trim(),mgrAvatar:avatar};
+        if(pw)newSettings.mgrPw=pw;
+        save({settings:newSettings});
+        // Update login session
+        const stored=lg("pm-u");
+        if(stored&&stored.role==="manager"){
+          const updated={...stored,name:name.trim(),avatar};
+          ls("pm-u",updated);
+        }
+        onClose();
+        // Reload to reflect name change everywhere
+        setTimeout(()=>window.location.reload(),300);
+      }},"儲存")
+    )
+  );
+}
+
+
+// ── Accounts
+function AccountsModule({ctx}){
+  const {data,save,allM,user}=ctx;
+  const [showAdd,setShowAdd]=useState(false);
+  const [editM,setEditM]=useState(null);
+  const [showRe,setShowRe]=useState(null);
+  const [showTarget,setShowTarget]=useState(false);
+  const [showMgrEdit,setShowMgrEdit]=useState(false);
+  const members=data.members||[];
+  const sellers=data.sellers||[];
+  const buyers=data.buyers||[];
+  const devLeads=data.devLeads||[];
+  const transactions=data.transactions||[];
+  const settings=data.settings||{};
+
+  return e("div",null,
+    e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14,flexWrap:"wrap",gap:8}},
+      e("div",{style:{fontWeight:700,fontSize:15,color:"var(--nv)"}},"⚙️ 帳號管理"),
+      e("div",{style:{display:"flex",gap:6}},
+        e("button",{className:"btn bg bsm",onClick:()=>setShowTarget(t=>!t)},"📊 業績目標設定"),
+        e("button",{className:"btn bp bsm",onClick:()=>{setEditM(null);setShowAdd(true);}},"＋ 新增組員")
+      )
+    ),
+    showTarget&&e("div",{style:{marginBottom:14}},
+      e(TargetSettingsPanel,{ctx})
+    ),
+    e("div",{className:"card",style:{marginBottom:10,borderLeft:"3px solid var(--gd)"}},
+      e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center"}},
+        e("div",{style:{display:"flex",alignItems:"center",gap:10}},
+          e(AvatarDisplay,{av:settings.mgrAvatar||"🐱",size:32}),
+          e("div",null,
+            e("div",{style:{fontWeight:700}},(settings.mgrName||"店長")+"（店長）"),
+            e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:2}},"主管帳號")
+          )
+        ),
+        e("div",{style:{display:"flex",gap:6,alignItems:"center"}},
+          e(Bdg,{label:"主管",bg:"var(--gl)",color:"var(--wn)"}),
+          e("button",{className:"btn bo bsm",onClick:()=>setShowMgrEdit(true)},"✏️ 編輯")
+        )
+      )
+    ),
+    showMgrEdit&&e(MgrProfileModal,{ctx,onClose:()=>setShowMgrEdit(false)}),
+    members.length===0&&e("div",{style:{color:"#c0bcb4",textAlign:"center",padding:32,fontSize:13}},"尚無組員帳號"),
+    members.map(m=>e("div",{key:m.id,className:"card",style:{marginBottom:10}},
+      e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:8}},
+        e("div",null,
+          e("div",{style:{fontWeight:700}},(m.avatar||"👤")+" "+m.name),
+          e("div",{style:{fontSize:12,color:"var(--tl)",marginTop:2}},e("span",null,"屋主 "+sellers.filter(s=>s.memberId===m.name).length+" · 買方 "+buyers.filter(b=>b.memberId===m.name).length+" · 待開發 "+devLeads.filter(d=>d.memberId===m.name).length),e("br"),e("span",{style:{color:"#c8a96a"}},(m.rank||"未設職級")+" · 獎金比例 "+(m.commRate||15)+"%"),m.lastLogin?e("span",{style:{color:"var(--tl)"}}," · 上次登入 "+new Date(m.lastLogin).toLocaleString("zh-TW",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})):"")
+        ),
+        e("div",{style:{display:"flex",gap:6,flexWrap:"wrap"}},
+          e("button",{className:"btn bo bsm",onClick:()=>setShowRe(m.name)},"移交案件"),
+          e("button",{className:"btn bo bsm",onClick:()=>{setEditM(m);setShowAdd(true);}},"✏️ 編輯帳號"),
+          e("button",{className:"btn be bsm",onClick:()=>{if(confirm("刪除 "+m.name+" 帳號？"))save({members:members.filter(x=>x.id!==m.id)});}},"刪除")
+        )
+      )
+    )),
+    showAdd&&e(MemberModal,{initial:editM,onClose:()=>{setShowAdd(false);setEditM(null);},onSave:d=>{
+      if(editM){
+        const oldName=d.oldName;
+        const newName=d.name;
+        const renamed={...d};delete renamed.oldName;
+        let update={members:members.map(m=>m.id===editM.id?{...m,...renamed}:m)};
+        if(oldName&&oldName!==newName){
+          // Bulk rename across all data
+          const ren=arr=>arr.map(x=>{const r={...x};if(r.memberId===oldName)r.memberId=newName;if(r.devId===oldName)r.devId=newName;if(r.salesId===oldName)r.salesId=newName;if(r.memberId2===oldName)r.memberId2=newName;return r;});
+          update.sellers=ren(data.sellers||[]);
+          update.buyers=ren(data.buyers||[]);
+          update.devLeads=ren(data.devLeads||[]);
+          update.transactions=ren(data.transactions||[]);
+          update.reports=(data.reports||[]).map(x=>x.memberId===oldName?{...x,memberId:newName}:x);
+          update.negotiations=(data.negotiations||[]).map(x=>x.memberId===oldName?{...x,memberId:newName}:x);
+          update.featured=(data.featured||[]).map(x=>x.memberId===oldName?{...x,memberId:newName}:x);
+          update.vacations=(data.vacations||[]).map(x=>x.memberId===oldName?{...x,memberId:newName}:x);
+        }
+        save(update);
+      } else{
+        if(members.find(m=>m.name===d.name))return alert("名稱已存在！");
+        const nd={...d};delete nd.oldName;
+        save({members:[...members,{id:uid(),...nd}]});
+      }
+      setShowAdd(false);setEditM(null);
+    }}),
+    showRe&&e(ReassignModal,{from:showRe,targets:allM.filter(m=>m.name!==showRe),sCount:sellers.filter(s=>s.memberId===showRe).length,bCount:buyers.filter(b=>b.memberId===showRe).length,
+      onClose:()=>setShowRe(null),onSave:to=>{save({sellers:sellers.map(s=>s.memberId===showRe?{...s,memberId:to}:s),buyers:buyers.map(b=>b.memberId===showRe?{...b,memberId:to}:b),devLeads:devLeads.map(d=>d.memberId===showRe?{...d,memberId:to}:d)});setShowRe(null);}
+    })
+  );
+}
+
+// ── Form Modals
+function SellerModal({initial:s,ctx,onClose,onSave}){
+  const {allM,isM,user}=ctx;
+  const def={ownerName:"",phone:"",address:"",communityName:"",caseName:"",propertyType:"住宅",contractType:"一般委託",status:"委託中",isInv:false,reminderDays:7,nextContact:addD(td(),7),askingPrice:"",floorPrice:"",temperament:"",hasPhotos:false,hasFloorPlan:false,hasVideo:false,has360:false,keyInfo:"",url591:"",urlReels:"",urlYt:"",notes:"",memberId:isM?MGR:user.name,contactName:"",contactPhone:"",contactRelation:""};
+  const [f,setF]=useState(s?{...def,...s}:def);
+  const set=(k,v)=>setF(x=>({...x,[k]:v}));
+  return e(Modal,{onClose},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:18}},s?"編輯案件":"新增屋主案件"),
+    e(FRow,null,
+      e(FG2,null,e(FItem,{label:"所有權人"},e(Inp,{value:f.ownerName,onChange:ev=>set("ownerName",ev.target.value),placeholder:"土地/建物登記所有人"})),e(FItem,{label:"所有權人電話"},e(Inp,{value:f.phone,onChange:ev=>set("phone",ev.target.value),type:"tel"}))),
+      e("div",{style:{background:"#f0f9ff",border:"1px solid #bae6fd",borderRadius:10,padding:"10px 12px"}},
+        e("div",{style:{fontSize:11,color:"#0369a1",fontWeight:600,marginBottom:8}},"📞 聯絡人（與所有權人不同時填寫）"),
+        e(FG2,null,
+          e(FItem,{label:"聯絡人姓名"},e(Inp,{value:f.contactName||"",onChange:ev=>set("contactName",ev.target.value),placeholder:"例：兒子、配偶、管理人..."})),
+          e(FItem,{label:"聯絡人電話"},e(Inp,{value:f.contactPhone||"",onChange:ev=>set("contactPhone",ev.target.value),type:"tel"}))
+        ),
+        e(FItem,{label:"聯絡人關係"},e(Inp,{value:f.contactRelation||"",onChange:ev=>set("contactRelation",ev.target.value),placeholder:"例：業主兒子、委託管理人..."}))
+      ),
+      e(FItem,{label:"物件地址"},e(Inp,{value:f.address,onChange:ev=>set("address",ev.target.value)})),
+      e(FG2,null,
+        e(FItem,{label:"社區名稱（可選填）"},e(Inp,{value:f.communityName||"",onChange:ev=>set("communityName",ev.target.value),placeholder:"例：富邦天空樹、中悅帝寶..."})),
+        e(FItem,{label:"案名（可選填）"},e(Inp,{value:f.caseName||"",onChange:ev=>set("caseName",ev.target.value),placeholder:"例：惠宇富山居高樓平車..."}))
+      ),
+      e(FG2,null,e(FItem,{label:"物件類型"},e(Sel,{value:f.propertyType,onChange:ev=>set("propertyType",ev.target.value),options:PROP_TYPES})),e(FItem,{label:"委託類型"},e(Sel,{value:f.contractType,onChange:ev=>set("contractType",ev.target.value),options:CTYPES}))),
+      e(FItem,{label:"案件狀態"},e(Sel,{value:f.status,onChange:ev=>set("status",ev.target.value),options:STATUSES})),
+      e("label",{style:{display:"flex",alignItems:"center",gap:10,background:"#f5f3ff",border:"1px solid #ddd6fe",borderRadius:8,padding:"10px 13px",cursor:"pointer"}},
+        e("input",{type:"checkbox",checked:f.isInv,onChange:ev=>set("isInv",ev.target.checked),style:{width:16,height:16,accentColor:"#7c3aed"}}),
+        e("span",{style:{fontWeight:700,color:"#7c3aed",fontSize:13}},"投資客（自動降低回報提醒頻率）")
+      ),
+      !f.isInv&&e(FG2,null,e(FItem,{label:"回報頻率（天）"},e(Inp,{value:f.reminderDays,onChange:ev=>set("reminderDays",ev.target.value),type:"number"})),e(FItem,{label:"下次回報日期"},e(Inp,{value:f.nextContact,onChange:ev=>set("nextContact",ev.target.value),type:"date"}))),
+      e(FG2,null,e(FItem,{label:"開價（萬）"},e(Inp,{value:f.askingPrice,onChange:ev=>set("askingPrice",ev.target.value),type:"number",placeholder:"e.g. 1280"})),e(FItem,{label:"底價（萬）"},e(Inp,{value:f.floorPrice,onChange:ev=>set("floorPrice",ev.target.value),type:"number",placeholder:"保密"}))),
+      e("div",{style:{display:"flex",gap:14,flexWrap:"wrap"}},
+        e(Chk,{checked:f.hasPhotos,onChange:ev=>set("hasPhotos",ev.target.checked),label:"📷 照片"}),
+        e(Chk,{checked:f.hasFloorPlan,onChange:ev=>set("hasFloorPlan",ev.target.checked),label:"📐 格局圖"}),
+        e(Chk,{checked:f.hasVideo,onChange:ev=>set("hasVideo",ev.target.checked),label:"🎬 影片"}),
+        e(Chk,{checked:f.has360,onChange:ev=>set("has360",ev.target.checked),label:"🔮 360實境"})
+      ),
+      e(FItem,{label:"😤 屋主脾氣（見面前參考）"},e("select",{className:"sel",value:f.temperament,onChange:ev=>set("temperament",ev.target.value)},e("option",{value:""},"不填寫"),...TEMPS.map(v=>e("option",{key:v},v)))),
+      e(FItem,{label:"🔑 鑰匙位置 / 帶看說明"},e(Inp,{value:f.keyInfo,onChange:ev=>set("keyInfo",ev.target.value),placeholder:"例：管理室保管，需預約 04-12345678，平日09-17時"})),
+      e("div",{style:{background:"#fdf4ff",border:"1px solid #ddd6fe",borderRadius:10,padding:12}},
+        e("div",{style:{fontWeight:600,fontSize:12,color:"#7c3aed",marginBottom:8}},"📱 行銷連結"),
+        e("div",{style:{display:"flex",flexDirection:"column",gap:8}},
+          e(FItem,{label:"591 連結"},e(Inp,{value:f.url591,onChange:ev=>set("url591",ev.target.value),placeholder:"https://591.com.tw/..."})),
+          e(FItem,{label:"短影音（Reels/TikTok/Shorts）"},e(Inp,{value:f.urlReels,onChange:ev=>set("urlReels",ev.target.value),placeholder:"https://..."})),
+          e(FItem,{label:"YouTube"},e(Inp,{value:f.urlYt,onChange:ev=>set("urlYt",ev.target.value),placeholder:"https://youtube.com/..."}))
+        )
+      ),
+      isM&&e(FItem,{label:"負責組員"},e(Sel,{value:f.memberId,onChange:ev=>set("memberId",ev.target.value),options:allM.map(m=>({v:m.name,l:m.name}))})),
+      e(FItem,{label:"備註"},e(Ta,{value:f.notes,onChange:ev=>set("notes",ev.target.value),placeholder:"委託條件..."}))
+    ),
+    e(FBtns,{onClose,onSave:()=>{if(!f.ownerName)return alert("請輸入屋主姓名");onSave(f);}})
+  );
+}
+
+function SoldModal({seller:s,onClose,onSave}){
+  const [soldDate,setSoldDate]=useState(td());
+  const [soldPrice,setSoldPrice]=useState(s.askingPrice||"");
+  const [saleType,setSaleType]=useState("自售成交");
+  const [soldNote,setSoldNote]=useState("");
+  return e(Modal,{onClose,maxWidth:440},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--ok)",marginBottom:5}},"🏷 售出回報"),
+    e("div",{style:{fontSize:13,color:"var(--tl)",marginBottom:16}},"案件："+s.ownerName+" · "+(s.address||"")),
+    e(FRow,null,
+      e(FItem,{label:"成交日期"},e(Inp,{value:soldDate,onChange:ev=>setSoldDate(ev.target.value),type:"date"})),
+      e(FItem,{label:"成交類型"},e("select",{className:"sel",value:saleType,onChange:ev=>setSaleType(ev.target.value)},e("option",null,"自售成交"),e("option",null,"同業成交（配件）"),e("option",null,"其他"))),
+      e("div",null,
+        e("div",{className:"lbl"},"成交金額（萬）",e("span",{style:{color:"var(--wn)",marginLeft:6,fontSize:11}},"⚠️ 請盡量填寫，有助市場分析")),
+        e(Inp,{value:soldPrice,onChange:ev=>setSoldPrice(ev.target.value),type:"number",placeholder:"若屋主不告知可留空"}),
+        !soldPrice&&e("div",{style:{fontSize:11,color:"var(--wn)",marginTop:4}},"💡 成交價對後續行情分析很重要，建議詢問屋主後填入")
+      ),
+      e(FItem,{label:"備注（同業公司、特殊條件等）"},e(Ta,{value:soldNote,onChange:ev=>setSoldNote(ev.target.value),placeholder:"例：XX不動產帶看成交、含車位加價50萬...",style:{minHeight:70}}))
+    ),
+    e("div",{style:{display:"flex",gap:8,marginTop:18,justifyContent:"flex-end"}},
+      e("button",{className:"btn bo",onClick:onClose},"取消"),
+      e("button",{className:"btn bs",onClick:()=>{if(!confirm("確定將此案件標記為售出並結案？"))return;onSave({soldDate,soldPrice,saleType,soldNote});}},"確認售出")
+    )
+  );
+}
+
+function ReportModal({case_:s,onClose,onSave}){
+  const [content,setCnt]=useState("");
+  const [date,setDt]=useState(td());
+  const [next,setNx]=useState(s.reminderDays?addD(td(),s.reminderDays):"");
+  return e(Modal,{onClose},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:5}},"新增回報記錄"),
+    e("div",{style:{fontSize:13,color:"var(--tl)",marginBottom:16}},"屋主："+s.ownerName+" · 送出後等待主管審批"),
+    e(FRow,null,
+      e(FItem,{label:"回報日期"},e(Inp,{value:date,onChange:ev=>setDt(ev.target.value),type:"date"})),
+      e(FItem,{label:"回報內容"},e(Ta,{value:content,onChange:ev=>setCnt(ev.target.value),placeholder:"本次聯絡狀況、屋主反應...",style:{minHeight:120}})),
+      e(FItem,{label:"下次預計回報日期"},e(Inp,{value:next,onChange:ev=>setNx(ev.target.value),type:"date"}))
+    ),
+    e(FBtns,{onClose,onSave:()=>{if(!content)return alert("請填寫回報內容");onSave({date,content,nextContact:next});},saveLabel:"送出審批"})
+  );
+}
+
+function PriceHistoryModal({seller:s,onClose,onSave}){
+  const [ap,setAp]=useState(s.askingPrice||"");
+  const [fp,setFp]=useState(s.floorPrice||"");
+  const [dt,setDt]=useState(td());
+  const [note,setNote]=useState("");
+  return e(Modal,{onClose,maxWidth:420},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:18}},"更新開價記錄"),
+    e(FRow,null,
+      e(FItem,{label:"日期"},e(Inp,{value:dt,onChange:ev=>setDt(ev.target.value),type:"date"})),
+      e(FG2,null,e(FItem,{label:"開價（萬）"},e(Inp,{value:ap,onChange:ev=>setAp(ev.target.value),type:"number"})),e(FItem,{label:"底價（萬）"},e(Inp,{value:fp,onChange:ev=>setFp(ev.target.value),type:"number"}))),
+      e(FItem,{label:"備注"},e(Inp,{value:note,onChange:ev=>setNote(ev.target.value),placeholder:"e.g. 屋主同意降價"}))
+    ),
+    e(FBtns,{onClose,onSave:()=>{if(!ap)return alert("請輸入開價");onSave({date:dt,askingPrice:ap,floorPrice:fp,note});}})
+  );
+}
+
+function BuyerModal({initial:b,ctx,onClose,onSave}){
+  const {allM,isM,user}=ctx;
+  const def={name:"",phone:"",line:"",identity:"首購",parking:"不需要",propTypes:[],floorPref:[],tabooFloors:[],badDeveloper:"",budgetMax:"",areas:"",notes:"",memberId:isM?MGR:user.name};
+  const [f,setF]=useState(b?{...def,...b}:def);
+  const set=(k,v)=>setF(x=>({...x,[k]:v}));
+  return e(Modal,{onClose},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:18}},b?"編輯買方":"新增買方"),
+    e(FRow,null,
+      e(FG2,null,e(FItem,{label:"買方姓名"},e(Inp,{value:f.name,onChange:ev=>set("name",ev.target.value)})),e(FItem,{label:"電話"},e(Inp,{value:f.phone,onChange:ev=>set("phone",ev.target.value),type:"tel"}))),
+      e(FG2,null,e(FItem,{label:"Line ID"},e(Inp,{value:f.line,onChange:ev=>set("line",ev.target.value)})),e(FItem,{label:"購屋身份"},e(Sel,{value:f.identity,onChange:ev=>set("identity",ev.target.value),options:BIDS}))),
+      e(FItem,{label:"車位需求"},e(Sel,{value:f.parking,onChange:ev=>set("parking",ev.target.value),options:PKGS})),
+      e("div",null,e("div",{className:"lbl"},"偏好物件類型（可複選）"),
+        e("div",{style:{display:"flex",gap:8,flexWrap:"wrap",marginTop:4}},
+          BTYPES.map(t=>e("label",{key:t,style:{display:"flex",alignItems:"center",gap:5,cursor:"pointer",fontSize:13,background:(f.propTypes||[]).includes(t)?"#eff6ff":"#f8f7f4",border:"1.5px solid "+(f.propTypes||[]).includes(t)?"#93c5fd":"#e2ddd5",borderRadius:8,padding:"5px 10px"}},
+            e("input",{type:"checkbox",checked:(f.propTypes||[]).includes(t),onChange:ev=>{const arr=f.propTypes||[];set("propTypes",ev.target.checked?[...arr,t]:arr.filter(x=>x!==t));},style:{accentColor:"#2563eb"}}),t
+          ))
+        )
+      ),
+      e("div",null,e("div",{className:"lbl"},"偏好樓層"),
+        e("div",{style:{display:"flex",gap:8,flexWrap:"wrap",marginTop:4}},
+          FLOOR_PREFS.map(t=>e("label",{key:t,style:{display:"flex",alignItems:"center",gap:5,cursor:"pointer",fontSize:13,background:(f.floorPref||[]).includes(t)?"#f0fdf4":"#f8f7f4",border:"1.5px solid "+(f.floorPref||[]).includes(t)?"#86efac":"#e2ddd5",borderRadius:8,padding:"5px 10px"}},
+            e("input",{type:"checkbox",checked:(f.floorPref||[]).includes(t),onChange:ev=>{const arr=f.floorPref||[];set("floorPref",ev.target.checked?[...arr,t]:arr.filter(x=>x!==t));},style:{accentColor:"#16a34a"}}),t
+          ))
+        )
+      ),
+      e("div",null,e("div",{className:"lbl"},"忌諱樓層（可複選）"),
+        e("div",{style:{display:"flex",gap:8,flexWrap:"wrap",marginTop:4}},
+          TABOO_FLOORS.map(t=>e("label",{key:t,style:{display:"flex",alignItems:"center",gap:5,cursor:"pointer",fontSize:13,background:(f.tabooFloors||[]).includes(t)?"#fff2f2":"#f8f7f4",border:"1.5px solid "+(f.tabooFloors||[]).includes(t)?"#ffb3b3":"#e2ddd5",borderRadius:8,padding:"5px 10px"}},
+            e("input",{type:"checkbox",checked:(f.tabooFloors||[]).includes(t),onChange:ev=>{const arr=f.tabooFloors||[];set("tabooFloors",ev.target.checked?[...arr,t]:arr.filter(x=>x!==t));},style:{accentColor:"#dc2626"}}),t
+          ))
+        )
+      ),
+      e(FItem,{label:"不喜歡建商（可自行輸入，逗號分隔）"},e(Inp,{value:f.badDeveloper||"",onChange:ev=>set("badDeveloper",ev.target.value),placeholder:"例：某建設、某開發"})),
+      e(FItem,{label:"預算上限"},e("select",{className:"sel",value:f.budgetMax,onChange:ev=>set("budgetMax",ev.target.value)},e("option",{value:""},"未設定"),...BDGS.map(v=>e("option",{key:v},v)))),
+      e(FItem,{label:"偏好區域（逗號分隔）"},e(Inp,{value:f.areas,onChange:ev=>set("areas",ev.target.value),placeholder:"例：北屯區、西屯區"})),
+      isM&&e(FItem,{label:"負責組員"},e(Sel,{value:f.memberId,onChange:ev=>set("memberId",ev.target.value),options:allM.map(m=>({v:m.name,l:m.name}))})),
+      e(FItem,{label:"備註"},e(Ta,{value:f.notes,onChange:ev=>set("notes",ev.target.value),placeholder:"特殊需求..."}))
+    ),
+    e(FBtns,{onClose,onSave:()=>{if(!f.name)return alert("請輸入姓名");onSave(f);}})
+  );
+}
+
+function ShowingModal({onClose,onSave}){
+  const [dt,setDt]=useState(td());const[tm,setTm]=useState("");const[prop,setProp]=useState("");const[rc,setRc]=useState("有興趣");const[notes,setNotes]=useState("");
+  return e(Modal,{onClose,maxWidth:440},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:18}},"新增帶看記錄"),
+    e(FRow,null,
+      e(FG2,null,e(FItem,{label:"日期"},e(Inp,{value:dt,onChange:ev=>setDt(ev.target.value),type:"date"})),e(FItem,{label:"時間"},e(Inp,{value:tm,onChange:ev=>setTm(ev.target.value),type:"time"}))),
+      e(FItem,{label:"帶看物件"},e(Inp,{value:prop,onChange:ev=>setProp(ev.target.value),placeholder:"物件地址"})),
+      e(FItem,{label:"客戶反應"},e(Sel,{value:rc,onChange:ev=>setRc(ev.target.value),options:REACS})),
+      e(FItem,{label:"帶看筆記"},e(Ta,{value:notes,onChange:ev=>setNotes(ev.target.value),placeholder:"客戶問題、顧慮..."}))
+    ),
+    e(FBtns,{onClose,onSave:()=>onSave({date:dt,time:tm,property:prop,reaction:rc,notes})})
+  );
+}
+
+function FeaturedModal({initial:f,ctx,onClose,onSave}){
+  const {data}=ctx;
+  const sellers=data.sellers||[];
+  const [sid,setSid]=useState(f?f.sellerId||"":"");const[devB,setDevB]=useState(f?f.devBonus||"":"");const[salesB,setSalesB]=useState(f?f.salesBonus||"":"");const[devP,setDevP]=useState(f?f.devPaid||false:false);const[salesP,setSalesP]=useState(f?f.salesPaid||false:false);const[notes,setNotes]=useState(f?f.notes||"":"");
+  return e(Modal,{onClose,maxWidth:440},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:18}},"強銷案提報"),
+    e(FRow,null,
+      e(FItem,{label:"選擇案件"},e("select",{className:"sel",value:sid,onChange:ev=>setSid(ev.target.value)},e("option",{value:""},"請選擇..."),...sellers.filter(s=>s.status!=="已結案").map(s=>e("option",{key:s.id,value:s.id},s.ownerName+" · "+(s.address||""))))),
+      e(FItem,{label:"備注（提報說明）"},e(Ta,{value:notes,onChange:ev=>setNotes(ev.target.value),placeholder:"主推原因、特色說明...",style:{minHeight:70}})),
+      ctx.isM&&e(FG2,null,e(FItem,{label:"開發獎金（元）"},e(Inp,{value:devB,onChange:ev=>setDevB(ev.target.value),type:"number"})),e(FItem,{label:"銷售獎金（元）"},e(Inp,{value:salesB,onChange:ev=>setSalesB(ev.target.value),type:"number"}))),
+      ctx.isM&&e("div",{style:{display:"flex",gap:16}},
+        e(Chk,{checked:devP,onChange:ev=>setDevP(ev.target.checked),label:"開發獎金已發"}),
+        e(Chk,{checked:salesP,onChange:ev=>setSalesP(ev.target.checked),label:"銷售獎金已發"})
+      )
+    ),
+    e(FBtns,{onClose,onSave:()=>{if(!sid)return alert("請選擇案件");onSave({sellerId:sid,devBonus:devB,salesBonus:salesB,devPaid:devP,salesPaid:salesP,notes});}})
+  );
+}
+
+function TxModal({initial:t,ctx,onClose,onSave}){
+  const {data,allM}=ctx;
+  const sellers=data.sellers||[];const buyers=data.buyers||[];
+  const [sid,setSid]=useState(t?t.sellerId||"":"");
+  const [bid,setBid]=useState(t?t.buyerId||"":"");
+  const [dt,setDt]=useState(t?t.date||td():td());
+  const [price,setPrice]=useState(t?t.price||"":"");
+  const [commWan,setCommWan]=useState(t?t.commWan||"":"");
+  const [commPct,setCommPct]=useState(t?t.commPct||"":"");
+  const [personalComm,setPersonalComm]=useState(t?t.personalComm||"":"");
+
+  // Auto-calc: when commWan and devId both set, calc personal
+  const autoCalcPersonal=(wan,dId)=>{
+    if(!wan||!dId)return;
+    const m=(ctx.data.members||[]).find(x=>x.name===dId);
+    const rate=m?m.commRate||15:15;
+    const yen=Math.round(Number(wan)*10000*rate/100);
+    setPersonalComm(comm(yen)+"元（"+rate+"%）");
+  };
+  // Auto-calc commWan from price × pct
+  const autoCalcWan=(p,pct)=>{
+    if(!p||!pct)return;
+    const w=Math.round(Number(p)*Number(pct)/100*10)/10;
+    setCommWan(w);
+    autoCalcPersonal(w,devId);
+  };
+  const [devId,setDevId]=useState(t?t.devId||"":"");
+  const [salesId,setSalesId]=useState(t?t.salesId||"":"");
+  const [terms,setTerms]=useState(t?t.terms||[]:[]);
+  const [termNote,setTermNote]=useState(t?t.termNote||"":"");
+  const [propNote,setPropNote]=useState(t?t.propNote||"":"");
+
+  // Auto-fill from seller
+  const selObj=sellers.find(s=>s.id===sid);
+  const buyObj=buyers.find(b=>b.id===bid);
+
+  return e(Modal,{onClose},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:5}},"成交記錄"),
+    e("div",{style:{fontSize:12,color:"var(--tl)",marginBottom:16}},"選擇屋主和買方後會自動帶入相關資料"),
+    e(FRow,null,
+      e(FItem,{label:"屋主案件"},
+        e("select",{className:"sel",value:sid,onChange:ev=>{
+          setSid(ev.target.value);
+          const s=sellers.find(x=>x.id===ev.target.value);
+          if(s){if(s.askingPrice)setPrice(s.askingPrice);if(s.memberId)setDevId(s.memberId);}
+        }},e("option",{value:""},"請選擇..."),...sellers.map(s=>e("option",{key:s.id,value:s.id},s.ownerName+" · "+(s.address||""))))
+      ),
+      !sid&&e(FItem,{label:"物件說明（若不在列表）"},e(Inp,{value:propNote,onChange:ev=>setPropNote(ev.target.value),placeholder:"物件名稱或地址"})),
+      selObj&&e("div",{style:{background:"#f0fdf4",border:"1px solid #86efac",borderRadius:8,padding:"8px 12px",fontSize:12,color:"#166534"}},
+        "✓ 自動帶入 · 開價："+comm(selObj.askingPrice)+"萬 · 底價："+comm(selObj.floorPrice)+"萬"
+      ),
+      e(FItem,{label:"買方"},
+        e("select",{className:"sel",value:bid,onChange:ev=>{
+          setBid(ev.target.value);
+          const b=buyers.find(x=>x.id===ev.target.value);
+          if(b&&b.memberId)setSalesId(b.memberId);
+        }},e("option",{value:""},"請選擇"),...buyers.map(b=>e("option",{key:b.id,value:b.id},b.name+" · "+(b.phone||""))))
+      ),
+      e(FItem,{label:"成交日期"},e(Inp,{value:dt,onChange:ev=>setDt(ev.target.value),type:"date"})),
+      e(FG2,null,
+        e(FItem,{label:"成交價格（萬）"},e(Inp,{value:price,onChange:ev=>setPrice(ev.target.value),type:"number",placeholder:"成交總價"})),
+        
+      ),
+      e("div",{style:{background:"#f0fdf4",border:"1px solid #86efac",borderRadius:10,padding:"12px"}},
+        e("div",{style:{fontWeight:600,fontSize:12,color:"#166534",marginBottom:10}},"💰 傭金與業績"),
+        e(FG2,null,
+          e("div",null,
+            e("div",{className:"lbl"},"傭金比例（%，最高6%）"),
+            e("input",{className:"inp",type:"number",min:0,max:6,step:0.1,value:commPct,
+              onChange:ev=>{setCommPct(ev.target.value);autoCalcWan(price,ev.target.value);},
+              placeholder:"例：2"})
+          ),
+          e("div",null,
+            e("div",{className:"lbl"},"業績/傭金（萬）"),
+            e("input",{className:"inp",type:"number",step:0.1,value:commWan,
+              onChange:ev=>{setCommWan(ev.target.value);autoCalcPersonal(ev.target.value,devId);},
+              placeholder:"自動計算或手動輸入"})
+          )
+        ),
+        price&&commPct&&!commWan&&e("div",{style:{fontSize:11,color:"#166534",marginTop:4}},
+          "💡 成交 "+price+"萬 × "+commPct+"% = "+Math.round(Number(price)*Number(commPct)/100*10)/10+"萬"
+        ),
+        e("div",{style:{marginTop:10}},
+          e("div",{className:"lbl"},"實領獎金（自動計算）"),
+          e("div",{style:{background:"#fff",border:"1.5px solid #86efac",borderRadius:8,padding:"9px 13px",fontWeight:700,color:"#166534",fontSize:15,minHeight:42}},
+            personalComm||(commWan&&devId?e("span",{style:{cursor:"pointer",color:"#16a34a"},onClick:()=>autoCalcPersonal(commWan,devId)},"點此計算 →"):"—（請先填業績及開發組員）")
+          )
+        )
+      ),
+      e(FG2,null,
+        e(FItem,{label:"開發組員"},e("select",{className:"sel",value:devId,onChange:ev=>setDevId(ev.target.value)},e("option",{value:""},"請選擇"),...allM.map(m=>e("option",{key:m.name,value:m.name},(m.avatar||"👤")+" "+m.name)))),
+        e(FItem,{label:"銷售組員"},e("select",{className:"sel",value:salesId,onChange:ev=>setSalesId(ev.target.value)},e("option",{value:""},"請選擇"),...allM.map(m=>e("option",{key:m.name,value:m.name},(m.avatar||"👤")+" "+m.name))))
+      ),
+      e("div",null,
+        e("div",{className:"lbl"},"⚠️ 特殊條款（提醒店長）"),
+        e("div",{style:{display:"flex",gap:8,flexWrap:"wrap",marginTop:4}},
+          TERMS.map(t=>e("label",{key:t,style:{display:"flex",alignItems:"center",gap:5,cursor:"pointer",fontSize:12,background:terms.includes(t)?"#fef3c7":"#f8f7f4",border:"1.5px solid "+(terms.includes(t)?"#fcd34d":"#e2ddd5"),borderRadius:8,padding:"5px 10px"}},
+            e("input",{type:"checkbox",checked:terms.includes(t),onChange:ev=>{setTerms(ev.target.checked?[...terms,t]:terms.filter(x=>x!==t));},style:{accentColor:"#d97706"}}),t
+          ))
+        ),
+        terms.length>0&&e("input",{className:"inp",style:{marginTop:8},value:termNote,onChange:ev=>setTermNote(ev.target.value),placeholder:"特殊條款補充說明..."})
+      )
+    ),
+    e(FBtns,{onClose,onSave:()=>{if(!price)return alert("請填成交價格");onSave({sellerId:sid,buyerId:bid,date:dt,price,commPct,commWan,personalComm,devId,salesId,propNote,terms,termNote});}})
+  );
+}
+
+function MemberModal({initial:m,onClose,onSave}){
+  const [name,setName]=useState(m?m.name||"":"");
+  const [pw,setPw]=useState("");
+  const [avatar,setAvatar]=useState(m?m.avatar||"👤":"👤");
+  const [rank,setRank]=useState(m?m.rank||"普專":"普專");
+  const [commRate,setCommRate]=useState(m?m.commRate||15:15);
+  return e(Modal,{onClose,maxWidth:420},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:18}},m?"編輯帳號":"新增組員帳號"),
+    e(FRow,null,
+      e("div",{style:{textAlign:"center",marginBottom:4}},
+        e(AvatarDisplay,{av:avatar,size:56}),
+        e("div",{style:{fontSize:11,color:"var(--tl)"}},"點選下方選擇頭像")
+      ),
+      e("div",null,
+        e("div",{className:"lbl"},"選擇頭像"),
+        Object.entries(AVATARS).map(([cat,emojis])=>e("div",{key:cat,style:{marginBottom:8}},
+          e("div",{style:{fontSize:11,color:"var(--tl)",marginBottom:4}},cat),
+          e("div",{style:{display:"flex",gap:6,flexWrap:"wrap"}},
+            emojis.map(em=>e("button",{key:em,onClick:()=>setAvatar(em),style:{
+              fontSize:22,padding:"4px 6px",border:"2px solid "+(avatar===em?"var(--nv)":"var(--bd)"),
+              borderRadius:8,background:avatar===em?"#2d6a8f18":"transparent",cursor:"pointer"
+            }},em))
+          )
+        ))
+      ),
+      e("div",{style:{marginBottom:8}},
+        e("div",{style:{fontSize:11,color:"var(--tl)",marginBottom:4}},"🎮 像素藝術"),
+        e("div",{style:{display:"flex",gap:6,flexWrap:"wrap"}},
+          Object.entries(PIXEL_AVATARS).map(([name,svg])=>e("button",{key:name,
+            title:name,
+            onClick:()=>setAvatar("__px__"+name),
+            style:{padding:2,border:"2px solid "+(avatar==="__px__"+name?"var(--nv)":"var(--bd)"),
+              borderRadius:8,background:avatar==="__px__"+name?"#2d6a8f18":"transparent",cursor:"pointer",lineHeight:0}},
+            e("div",{dangerouslySetInnerHTML:{__html:svg}})
+          ))
+        )
+      ),
+      e(FItem,{label:"組員名稱"},
+        e("input",{className:"inp",value:name,onChange:ev=>setName(ev.target.value)}),
+        m&&e("div",{style:{fontSize:11,color:"var(--wn)",marginTop:4}},"⚠️ 更改名稱會同步更新所有相關記錄")
+      ),
+      e(FItem,{label:m?"新密碼（不改請留空）":"密碼"},e("input",{className:"inp",type:"password",value:pw,onChange:ev=>setPw(ev.target.value),placeholder:"建議6位以上"}))
+    ),
+    e(FG2,null,
+      e("div",null,
+        e("div",{className:"lbl"},"職級"),
+        e("select",{className:"sel",value:rank,onChange:ev=>setRank(ev.target.value)},
+          RANKS.map(r=>e("option",{key:r,value:r},r+" ("+RANK_CFG[r].name+")"))
+        )
+      ),
+      e("div",null,
+        e("div",{className:"lbl"},"個人獎金比例 (%)"),
+        e("input",{className:"inp",type:"number",min:1,max:100,value:commRate,onChange:ev=>setCommRate(Number(ev.target.value))})
+      )
+    ),
+    e("div",{style:{background:"#f0fdf4",border:"1px solid #86efac",borderRadius:8,padding:"10px 12px",fontSize:12,color:"#166534"}},
+      e("div",{style:{fontWeight:600,marginBottom:4}},"獎金試算（以100萬業績為例）"),
+      e("div",null,"底薪："+comm(RANK_CFG[rank]?RANK_CFG[rank].base:0)+"元"),
+      e("div",null,"業績獎金比例："+commRate+"%  →  100萬×"+commRate+"%="+comm(1000000*commRate/100)+"元"),
+      e("div",null,"季獎金：30萬→無 / 30-80萬→1% / 80-120萬→3% / 超過120萬→5%")
+    ),
+    e("div",{style:{display:"flex",gap:8,marginTop:18,justifyContent:"flex-end"}},
+      e("button",{className:"btn bo",onClick:onClose},"取消"),
+      e("button",{className:"btn bp",onClick:()=>{
+        if(!name.trim())return alert("請填寫名稱");
+        if(!m&&!pw)return alert("請設定密碼");
+        const oldName=m?m.name:null;
+        onSave({name:name.trim(),password:pw||m&&m.password||"",avatar,rank,commRate,oldName});
+      }},"儲存")
+    )
+  );
+}
+
+function ReassignModal({from,targets,sCount,bCount,onClose,onSave}){
+  const [to,setTo]=useState(targets[0]?targets[0].name:"");
+  return e(Modal,{onClose,maxWidth:400},
+    e("div",{className:"sf",style:{fontSize:17,fontWeight:700,color:"var(--nv)",marginBottom:8}},"移交案件"),
+    e("div",{style:{fontSize:13,color:"var(--tl)",marginBottom:16,lineHeight:1.7}},"將 ",e("b",{style:{color:"var(--t)"}},from)," 的所有資料移交","屋主 "+sCount+" 件 · 買方 "+bCount+" 人"),
+    e(FItem,{label:"移交給"},e(Sel,{value:to,onChange:ev=>setTo(ev.target.value),options:targets.map(m=>({v:m.name,l:m.name}))})),
+    e("div",{style:{display:"flex",gap:8,marginTop:18,justifyContent:"flex-end"}},
+      e("button",{className:"btn bo",onClick:onClose},"取消"),
+      e("button",{className:"btn bp",onClick:()=>{if(!to)return;if(confirm("確定移交給 "+to+"？"))onSave(to);}},"確認移交")
+    )
+  );
+}
+
+// ── Boot
+document.getElementById("loading").style.display="none";
+ReactDOM.createRoot(document.getElementById("root")).render(e(App,null));
+</script>
+</body>
+</html>
